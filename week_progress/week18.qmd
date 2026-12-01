@@ -1,0 +1,194 @@
+---
+title: "Week 18"
+author: "Victoria Sjalim"
+date: "2026-1-12"
+format: html
+execute:
+  freeze: auto
+---
+
+# Collapse mode: before and after the rebase
+
+<!--
+Before = Week 14 runs (Oct 27): result/dimas_gfa and result/realfastq
+After = eris rebased on Dimas's main, same settings:
+uv run eris -i ../data/contigs_shovill_simulated.gfa -d ../data/IS_n.mmi --mode collapse --merge-synonyms --min-identity 0.75 -o ../progress/result/week18_sim_collapse
+uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode collapse --merge-synonyms --min-identity 0.75 -o ../progress/result/week18_real_collapse
+-->
+
+Before (the Week 14 runs) and After (eris rebased on Dimas's `main`) both run collapse mode with `--merge-synonyms` and min identity 0.75 on the simulated and real-reads GFAs, so the only difference is the code. Truth is the chromosome-only BED for the simulated GFA (it has no plasmid) and the complete BED for the real-reads GFA, both without ISSen10 and ISSen1. A locus counts its `copy_number`.
+
+```{python}
+import pandas as pd
+import matrix as mt
+
+RESULT = "../result"
+ASSEMBLIES = {"simulated": "Simulated GFA", "real": "Real-reads GFA"}
+TRUTH = {a: mt.read_truth(bed, exclude=["ISSen10", "ISSen1"])
+         for a, bed in {"simulated": mt.GT_CHROMOSOME, "real": mt.GT_COMPLETE}.items()}
+RUNS = {("simulated", "Before"): f"{RESULT}/dimas_gfa/dimas_gfa_report.tsv",
+        ("simulated", "After"): f"{RESULT}/week18_sim_collapse/week18_sim_collapse_report.tsv",
+        ("real", "Before"): f"{RESULT}/realfastq/realfastq_report.tsv",
+        ("real", "After"): f"{RESULT}/week18_real_collapse/week18_real_collapse_report.tsv"}
+
+
+def read_loci(report):
+    """One row per IS name with its copies, the sum of its loci's copy_number (the report has no coordinates now)."""
+    loci = pd.read_csv(report, sep="\t").drop_duplicates("locus_id")
+    loci["copies"] = loci["copy_number"].fillna(1)
+    loci = loci.assign(target=loci["target"].str.split(",")).explode("target")  # a locus can hold several IS
+    loci["name"] = loci["target"].map(mt.is_name)
+    by_name = loci.groupby("name")["copies"].sum().reset_index()
+    by_name["group"] = by_name["name"].map(mt.is_group)
+    return by_name
+
+
+results = {(a, run, count): mt.precision_recall_gfa(TRUTH[a], read_loci(path), count_copies=count == "Counted Copies")
+           for (a, run), path in RUNS.items() for count in ["Counted Copies", "Only by name"]}
+summary = pd.DataFrame({key: s for key, (s, _) in results.items()}).T.drop(columns="Copies")
+summary = summary.rename(index=ASSEMBLIES, level=0)
+summary.index.names = ["assembly", "run", "copies"]
+summary
+```
+
+IS groups where Before or After differs from the truth (copies counted):
+
+```{python}
+def copies(a):
+    """Truth and eris copies per IS group, Before against After."""
+    runs = {run: results[(a, run, "Counted Copies")][1].set_index("IS") for run in ["Before", "After"]}
+    both = pd.concat({"truth": runs["After"]["truth"].combine_first(runs["Before"]["truth"]),
+                      **{run: d["eris"] for run, d in runs.items()}}, axis=1).fillna(0).astype(int)
+    # The IS names in each group, from the truth and both runs, as in Week 14
+    names = pd.concat([d["names"].str.split(",") for d in runs.values()]).groupby(level=0).sum()
+    both["names"] = names.map(lambda n: ",".join(sorted(set(n))))
+    return both[(both["Before"] != both["truth"]) | (both["After"] != both["truth"])]
+
+
+pd.concat({ASSEMBLIES[a]: copies(a) for a in ASSEMBLIES}, names=["assembly"])
+```
+
+What the reports hold:
+
+```{python}
+def report_counts(report):
+    """Loci, report rows, and report rows by context."""
+    rows = pd.read_csv(report, sep="\t")
+    return pd.concat([pd.Series({"loci": rows["locus_id"].nunique(), "report rows": len(rows)}),
+                      rows["context"].value_counts()])
+
+
+CONTEXTS = ["INSIDE", "UPSTREAM", "DOWNSTREAM", "OVERLAPPING_START", "OVERLAPPING_END"]
+counts = pd.DataFrame({key: report_counts(path) for key, path in RUNS.items()}).reindex(
+    ["loci", "report rows", *CONTEXTS]).fillna(0).astype(int)
+counts = counts.rename(columns=ASSEMBLIES, level=0)
+counts.columns.names = ["assembly", "run"]
+counts
+```
+
+- **Simulated GFA**: no change. Before and After both score 0.922 / 1.000 with copies counted (47 TP, 4 FP), with the same errors: 2 ISEc49 loci with no ISEc49 in the BED, an extra ISEc8 and an extra IS629.
+- **Real-reads GFA**: precision 0.814 → 0.894 and recall 0.966 → 1.000 (F1 0.884 → 0.944); FP 13 → 7 and FN 2 → 0.
+  - Fixed: IS26 (`IS15` group) 14 → 9 copies against 8, IS1A 6 → 5, IS6100 2 → 1 (overcounts), and IS1397 1 → 2 and ISEc12 3 → 4 (undercounts), all now right except IS26, still one over.
+  - New: IS200 2 → 3, one over.
+  - Unchanged: ISEc49 (2), ISEc8, ISEc9 and IS629 are each overcounted both before and after.
+- By name, both runs find every IS group (recall 1.000), with one false group, ISEc49.
+- The loci are about the same (35 and 36, before and after), but the code now reports more flanks: overlapping flanks across a contig link (Dimas's #64) and a flank walk along every branch of a collapsed repeat. Those changes show up in the IS–CDS relation score, not in these counts.
+
+
+# Precision & recall for the flanks 
+
+# Distance bands: far split into 151–300, 301–500 and over 500 bp
+
+<!--
+eris-validation 238307f splits the far band. Before = scores from 8e0700e (Nov 13/18); After = the same eris outputs re-scored.
+Curated score: snakemake --forcerun score -c4 (eris itself not re-run).
+Assignment score: erisval assign, any_copy and own_copy, with the eris d3ce456 (feat/loci-fasta-location) h3 run so
+`undetected` is computed. That run's flanks and genes are identical to the pipeline's h3 run (only locus IDs differ);
+its files are in result/week18_flank_bands/eris_d3ce456.
+Truth BED for the assignment score: complete BED for complete and real, chromosome-only BED for simulated.
+-->
+
+Only the distance bands changed; the eris runs are the same, so every side score and every FN/FP reason is unchanged. The old `far` band (> 150 bp) is now `far_151-300`, `far_301-500` and `far_over_500`.
+
+```{python}
+BANDS_DIR = "../result/week18_flank_bands"
+ASSEMBLY_NAMES = {"complete": "Complete FASTA", "simulated": "Simulated GFA", "real": "Real-reads GFA"}
+SCORES = {"Curated": "{run}/EC958/{a}/metrics.tsv", "Assignment (any_copy)": "{run}/EC958/{a}/assignment/any_copy/metrics.tsv"}
+
+
+def distance_rows(score, run):
+    """Per assembly, the distance rows of one score's metrics.tsv."""
+    tables = []
+    for a, name in ASSEMBLY_NAMES.items():
+        m = pd.read_csv(f"{BANDS_DIR}/" + SCORES[score].format(run=run, a=a), sep="\t")
+        m = m[m["dimension"] == "distance"][["class", "TP", "FN", "FP", "precision", "recall", "f1"]]
+        tables.append(m.assign(assembly=name, run=run.capitalize()))
+    return pd.concat(tables)
+
+
+bands = pd.concat({score: pd.concat([distance_rows(score, run) for run in ["before", "after"]])
+                   for score in SCORES}, names=["score"]).reset_index(level=0)
+bands.set_index(["score", "assembly", "run", "class"]).round(3)
+```
+
+Band agreement (share of found relations whose eris band equals the truth band):
+
+```{python}
+def agreement(score, run, a):
+    if score == "Curated":
+        d = pd.read_csv(f"{BANDS_DIR}/{run}/EC958/{a}/details.tsv", sep="\t")
+        return d.loc[(d["dimension"] == "distance") & (d["metric"] == "agreement"), "value"].item()
+    d = pd.read_csv(f"{BANDS_DIR}/{run}/EC958/{a}/assignment/any_copy/details.tsv", sep="\t")
+    return d.loc[d["metric"] == "distance_agreement", "value"].item()
+
+
+pd.DataFrame({(score, run.capitalize()): {name: agreement(score, run, a) for a, name in ASSEMBLY_NAMES.items()}
+              for score in SCORES for run in ["before", "after"]}).round(3)
+```
+
+- **Agreement drops a little everywhere**, because a gene that eris puts 200 bp away and the truth puts 350 bp away used to agree (both far) and now does not. Curated: complete 0.705 → 0.695, simulated 0.650 → 0.633, real 0.617 → 0.583. Assignment (any_copy): complete 0.956 → 0.947, real 0.775 → 0.761, simulated unchanged at 0.812.
+- **Over 500 bp is always right.** Every relation with a truth or expected distance over 500 bp is also over 500 bp in eris (F1 1.000 in the curated score on all three assemblies), so the long distances are not where the errors are.
+- **The errors are at the short end.** `far_301-500` holds very few relations (1 in the curated score per assembly) but picks up FPs: relations that are truly near or 151–300 bp but that eris places 301–500 bp away (curated: 2 on complete, 3 on simulated, 2 on real). `far_151-300` keeps most of the old far errors, worst on the real-reads GFA (curated F1 0.600).
+- The overlapping and near rows are unchanged; the curated score's weakest band is still overlapping (F1 0.429, 0.000 and 0.095).
+
+
+# Precision & recall for the flanks (side)
+
+<!--
+Curated score: result/week18_flank_bands/after (unchanged by the band split).
+Assignment score, old any_copy: result/week18_flank_bands/after/.../assignment/any_copy.
+Assignment score, new rule (eris-validation, 2026-12-02): result/week18_flank_bands/neighbour, from
+erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule removed.
+-->
+
+The **curated score** asks "are these the right genes?" (eris against the curated RefSeq relations, so gene-calling errors count). The **assignment score** asks "did eris attach its own genes to the right side of the right IS?" (the answer key is the nearest gene eris itself called, so gene-calling errors cannot count).
+
+Genes inside any IS copy are skipped, so the expected gene is the first one beyond a neighbouring IS; but when a neighbouring IS lies at least as near, the gene inside that neighbour (its transposase) is also accepted, scored at its own distance. Headline precision and recall leave out the IS-detection errors (`overcall`, `undetected`).
+
+```{python}
+def side_rows(path, a, score):
+    m = pd.read_csv(path, sep="\t")
+    m = m[m["dimension"] == "side"][["class", "TP", "FN", "FP", "precision", "recall", "f1"]]
+    return m.assign(score=score, assembly=ASSEMBLY_NAMES[a])
+
+
+side = pd.concat(
+    [side_rows(f"{BANDS_DIR}/after/EC958/{a}/metrics.tsv", a, "Curated") for a in ASSEMBLY_NAMES] +
+    [side_rows(f"{BANDS_DIR}/after/EC958/{a}/assignment/any_copy/metrics.tsv", a, "Assignment, old any_copy")
+     for a in ASSEMBLY_NAMES] +
+    [side_rows(f"{BANDS_DIR}/neighbour/EC958/{a}/metrics.tsv", a, "Assignment, neighbour accepted")
+     for a in ASSEMBLY_NAMES])
+side.set_index(["score", "assembly", "class"]).round(3)
+```
+
+Both sides, F1:
+
+```{python}
+both = side[side["class"] == "both"].pivot(index="assembly", columns="score", values="f1")
+both.loc[list(ASSEMBLY_NAMES.values()), ["Curated", "Assignment, old any_copy", "Assignment, neighbour accepted"]].round(3)
+```
+
+- **Accepting the neighbour's gene** turns the old `any_copy` FPs where eris reported a neighbouring IS's transposase into TPs: precision 0.900 → 0.942 on the complete FASTA, 0.773 → 0.800 simulated and 0.797 → 0.810 real. Relations found through the neighbour: 5, 3 and 1. On the complete FASTA these are the tandem IS30/IS600 and ISEc9/IS5 pairs and one IS26 on the plasmid. The numbers equal the old `own_copy` exactly.
+- **Gene calling causes much of the curated gap.** On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.699; 15 truth CDS were never called by pyfgs.
+- **On the GFAs, eris's own errors grow** (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (`undetected`: 6, 14, 21), genes reported under a differently named IS (17 FN `wrong_IS` on real) and a gene other than the nearest reported first (12 and 10 FP `not_nearest_gene`).
+- Downstream is weaker than upstream in most rows of both scores.
