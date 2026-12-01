@@ -302,7 +302,7 @@ uv run eris -i ../data/contigs_shovill_simulated.gfa -d ../data/IS_n.mmi --mode 
 uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode collapse --merge-synonyms --min-identity 0.75 -o ../progress/result/week18_real_collapse
 -->
 <p>Before (the Week 14 runs) and After (eris rebased on Dimas’s <code>main</code>) both run collapse mode with <code>--merge-synonyms</code> and min identity 0.75 on the simulated and real-reads GFAs, so the only difference is the code. Truth is the chromosome-only BED for the simulated GFA (it has no plasmid) and the complete BED for the real-reads GFA, both without ISSen10 and ISSen1. A locus counts its <code>copy_number</code>.</p>
-<div id="663dc887" class="cell" data-execution_count="1">
+<div id="5320a19c" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matrix <span class="im">as</span> mt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -448,7 +448,7 @@ uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode 
 </div>
 </div>
 <p>IS groups where Before or After differs from the truth (copies counted):</p>
-<div id="c6e703ab" class="cell" data-execution_count="2">
+<div id="b6c17bbe" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> copies(a):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Truth and eris copies per IS group, Before against After."""</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    runs <span class="op">=</span> {run: results[(a, run, <span class="st">"Counted Copies"</span>)][<span class="dv">1</span>].set_index(<span class="st">"IS"</span>) <span class="cf">for</span> run <span class="kw">in</span> [<span class="st">"Before"</span>, <span class="st">"After"</span>]}</span>
@@ -585,7 +585,7 @@ uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode 
 </div>
 </div>
 <p>What the reports hold:</p>
-<div id="e3bee626" class="cell" data-execution_count="3">
+<div id="eccae6fe" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> report_counts(report):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Loci, report rows, and report rows by context."""</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> pd.read_csv(report, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
@@ -700,7 +700,7 @@ its files are in result/week18_flank_bands/eris_d3ce456.
 Truth BED for the assignment score: complete BED for complete and real, chromosome-only BED for simulated.
 -->
 <p>Only the distance bands changed; the eris runs are the same, so every side score and every FN/FP reason is unchanged. The old <code>far</code> band (&gt; 150 bp) is now <code>far_151-300</code>, <code>far_301-500</code> and <code>far_over_500</code>.</p>
-<div id="645e63c8" class="cell" data-execution_count="4">
+<div id="1385c7e8" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>BANDS_DIR <span class="op">=</span> <span class="st">"../result/week18_flank_bands"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ASSEMBLY_NAMES <span class="op">=</span> {<span class="st">"complete"</span>: <span class="st">"Complete FASTA"</span>, <span class="st">"simulated"</span>: <span class="st">"Simulated GFA"</span>, <span class="st">"real"</span>: <span class="st">"Real-reads GFA"</span>}</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>SCORES <span class="op">=</span> {<span class="st">"Curated"</span>: <span class="st">"</span><span class="sc">{run}</span><span class="st">/EC958/</span><span class="sc">{a}</span><span class="st">/metrics.tsv"</span>, <span class="st">"Assignment (any_copy)"</span>: <span class="st">"</span><span class="sc">{run}</span><span class="st">/EC958/</span><span class="sc">{a}</span><span class="st">/assignment/any_copy/metrics.tsv"</span>}</span>
@@ -1216,7 +1216,7 @@ Truth BED for the assignment score: complete BED for complete and real, chromoso
 </div>
 </div>
 <p>Band agreement (share of found relations whose eris band equals the truth band):</p>
-<div id="89df8940" class="cell" data-execution_count="5">
+<div id="8cd38288" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> agreement(score, run, a):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score <span class="op">==</span> <span class="st">"Curated"</span>:</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        d <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>run<span class="sc">}</span><span class="ss">/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/details.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
@@ -1284,14 +1284,17 @@ Truth BED for the assignment score: complete BED for complete and real, chromoso
 <section id="precision-recall-for-the-flanks-side" class="level1">
 <h1>Precision &amp; recall for the flanks (side)</h1>
 <!--
-Curated score: result/week18_flank_bands/after (unchanged by the band split).
-Assignment score, old any_copy: result/week18_flank_bands/after/.../assignment/any_copy.
-Assignment score, new rule (eris-validation, 2026-12-02): result/week18_flank_bands/neighbour, from
-erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule removed.
+ISSen10 and ISSen1 were removed from both truth BEDs and from ec958_IS_cds_relations.tsv (5 rows; the old file is
+data/ec958_IS_cds_relations.with_ISSen.tsv), then both scores were re-run: result/week18_flank_bands/no_issen.
+Assignment score, old any_copy: result/week18_flank_bands/after/.../assignment/any_copy (still with ISSen; its
+headline is unaffected because those relations were all `undetected`, which the headline leaves out).
+Assignment score, new rule (eris-validation, 2026-12-02): erisval assign on the eris d3ce456 h3 run; own_copy is
+dropped and --edge-rule removed.
 -->
+<p>ISSen10 and ISSen1 should not be in the truth, so they are now removed from both truth BEDs and from the curated relations (5 rows). This raises curated recall (complete 0.812 → 0.841, simulated 0.638 → 0.667, real 0.513 → 0.531), since all their relations were misses, and lowers the assignment score’s <code>undetected</code> by 4 on every assembly; the assignment headline does not change, because <code>undetected</code> is already left out of it.</p>
 <p>The <strong>curated score</strong> asks “are these the right genes?” (eris against the curated RefSeq relations, so gene-calling errors count). The <strong>assignment score</strong> asks “did eris attach its own genes to the right side of the right IS?” (the answer key is the nearest gene eris itself called, so gene-calling errors cannot count).</p>
 <p>Genes inside any IS copy are skipped, so the expected gene is the first one beyond a neighbouring IS; but when a neighbouring IS lies at least as near, the gene inside that neighbour (its transposase) is also accepted, scored at its own distance. Headline precision and recall leave out the IS-detection errors (<code>overcall</code>, <code>undetected</code>).</p>
-<div id="dac8e9fb" class="cell" data-execution_count="6">
+<div id="38e3bf23" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> side_rows(path, a, score):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pd.read_csv(path, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> m[m[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="st">"side"</span>][[<span class="st">"class"</span>, <span class="st">"TP"</span>, <span class="st">"FN"</span>, <span class="st">"FP"</span>, <span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"f1"</span>]]</span>
@@ -1299,10 +1302,10 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>side <span class="op">=</span> pd.concat(</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/after/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/metrics.tsv"</span>, a, <span class="st">"Curated"</span>) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES] <span class="op">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/no_issen/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/metrics.tsv"</span>, a, <span class="st">"Curated"</span>) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES] <span class="op">+</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/after/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/assignment/any_copy/metrics.tsv"</span>, a, <span class="st">"Assignment, old any_copy"</span>)</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES] <span class="op">+</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/neighbour/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/metrics.tsv"</span>, a, <span class="st">"Assignment, neighbour accepted"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/no_issen/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/assignment/metrics.tsv"</span>, a, <span class="st">"Assignment, neighbour accepted"</span>)</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES])</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>side.set_index([<span class="st">"score"</span>, <span class="st">"assembly"</span>, <span class="st">"class"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -1340,85 +1343,85 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
 <th data-quarto-table-cell-role="th">upstream</th>
 <td>51</td>
-<td>8</td>
+<td>6</td>
 <td>18</td>
 <td>0.710</td>
-<td>0.864</td>
-<td>0.779</td>
+<td>0.895</td>
+<td>0.792</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">downstream</th>
 <td>44</td>
-<td>14</td>
+<td>12</td>
 <td>30</td>
 <td>0.516</td>
-<td>0.759</td>
-<td>0.614</td>
+<td>0.786</td>
+<td>0.623</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">both</th>
 <td>95</td>
-<td>22</td>
+<td>18</td>
 <td>48</td>
 <td>0.613</td>
-<td>0.812</td>
-<td>0.699</td>
+<td>0.841</td>
+<td>0.709</td>
 </tr>
 <tr class="even">
 <th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
 <th data-quarto-table-cell-role="th">upstream</th>
 <td>32</td>
-<td>15</td>
+<td>13</td>
 <td>21</td>
 <td>0.512</td>
-<td>0.681</td>
-<td>0.584</td>
+<td>0.711</td>
+<td>0.595</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">downstream</th>
 <td>28</td>
-<td>19</td>
+<td>17</td>
 <td>20</td>
 <td>0.444</td>
-<td>0.596</td>
-<td>0.509</td>
+<td>0.622</td>
+<td>0.519</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">both</th>
 <td>60</td>
-<td>34</td>
+<td>30</td>
 <td>41</td>
 <td>0.481</td>
-<td>0.638</td>
-<td>0.549</td>
+<td>0.667</td>
+<td>0.559</td>
 </tr>
 <tr class="odd">
 <th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
 <th data-quarto-table-cell-role="th">upstream</th>
 <td>35</td>
-<td>24</td>
+<td>22</td>
 <td>22</td>
 <td>0.522</td>
-<td>0.593</td>
-<td>0.555</td>
+<td>0.614</td>
+<td>0.564</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">downstream</th>
 <td>25</td>
-<td>33</td>
+<td>31</td>
 <td>20</td>
 <td>0.459</td>
-<td>0.431</td>
-<td>0.445</td>
+<td>0.446</td>
+<td>0.453</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">both</th>
 <td>60</td>
-<td>57</td>
+<td>53</td>
 <td>42</td>
 <td>0.494</td>
-<td>0.513</td>
-<td>0.503</td>
+<td>0.531</td>
+<td>0.512</td>
 </tr>
 <tr class="even">
 <th rowspan="9" data-quarto-table-cell-role="th" data-valign="top">Assignment, old any_copy</th>
@@ -1510,7 +1513,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
 <th data-quarto-table-cell-role="th">upstream</th>
 <td>57</td>
-<td>4</td>
+<td>2</td>
 <td>5</td>
 <td>0.950</td>
 <td>0.983</td>
@@ -1519,7 +1522,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tr class="even">
 <th data-quarto-table-cell-role="th">downstream</th>
 <td>57</td>
-<td>4</td>
+<td>2</td>
 <td>6</td>
 <td>0.933</td>
 <td>0.983</td>
@@ -1528,7 +1531,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tr class="odd">
 <th data-quarto-table-cell-role="th">both</th>
 <td>114</td>
-<td>8</td>
+<td>4</td>
 <td>11</td>
 <td>0.942</td>
 <td>0.983</td>
@@ -1538,7 +1541,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
 <th data-quarto-table-cell-role="th">upstream</th>
 <td>36</td>
-<td>11</td>
+<td>9</td>
 <td>13</td>
 <td>0.732</td>
 <td>0.857</td>
@@ -1547,7 +1550,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tr class="odd">
 <th data-quarto-table-cell-role="th">downstream</th>
 <td>34</td>
-<td>14</td>
+<td>12</td>
 <td>6</td>
 <td>0.882</td>
 <td>0.872</td>
@@ -1556,7 +1559,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tr class="even">
 <th data-quarto-table-cell-role="th">both</th>
 <td>70</td>
-<td>25</td>
+<td>21</td>
 <td>19</td>
 <td>0.800</td>
 <td>0.864</td>
@@ -1566,7 +1569,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
 <th data-quarto-table-cell-role="th">upstream</th>
 <td>41</td>
-<td>20</td>
+<td>18</td>
 <td>10</td>
 <td>0.818</td>
 <td>0.774</td>
@@ -1575,7 +1578,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tr class="even">
 <th data-quarto-table-cell-role="th">downstream</th>
 <td>31</td>
-<td>25</td>
+<td>23</td>
 <td>9</td>
 <td>0.800</td>
 <td>0.721</td>
@@ -1584,7 +1587,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tr class="odd">
 <th data-quarto-table-cell-role="th">both</th>
 <td>72</td>
-<td>45</td>
+<td>41</td>
 <td>19</td>
 <td>0.810</td>
 <td>0.750</td>
@@ -1597,7 +1600,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 </div>
 </div>
 <p>Both sides, F1:</p>
-<div id="a573cc54" class="cell" data-execution_count="7">
+<div id="63347a11" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>both <span class="op">=</span> side[side[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"both"</span>].pivot(index<span class="op">=</span><span class="st">"assembly"</span>, columns<span class="op">=</span><span class="st">"score"</span>, values<span class="op">=</span><span class="st">"f1"</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>both.loc[<span class="bu">list</span>(ASSEMBLY_NAMES.values()), [<span class="st">"Curated"</span>, <span class="st">"Assignment, old any_copy"</span>, <span class="st">"Assignment, neighbour accepted"</span>]].<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -1622,19 +1625,19 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Complete FASTA</th>
-<td>0.699</td>
+<td>0.709</td>
 <td>0.940</td>
 <td>0.962</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Simulated GFA</th>
-<td>0.549</td>
+<td>0.559</td>
 <td>0.811</td>
 <td>0.831</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Real-reads GFA</th>
-<td>0.503</td>
+<td>0.512</td>
 <td>0.767</td>
 <td>0.779</td>
 </tr>
@@ -1646,8 +1649,8 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 </div>
 <ul>
 <li><strong>Accepting the neighbour’s gene</strong> turns the old <code>any_copy</code> FPs where eris reported a neighbouring IS’s transposase into TPs: precision 0.900 → 0.942 on the complete FASTA, 0.773 → 0.800 simulated and 0.797 → 0.810 real. Relations found through the neighbour: 5, 3 and 1. On the complete FASTA these are the tandem IS30/IS600 and ISEc9/IS5 pairs and one IS26 on the plasmid. The numbers equal the old <code>own_copy</code> exactly.</li>
-<li><strong>Gene calling causes much of the curated gap.</strong> On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.699; 15 truth CDS were never called by pyfgs.</li>
-<li><strong>On the GFAs, eris’s own errors grow</strong> (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (<code>undetected</code>: 6, 14, 21), genes reported under a differently named IS (17 FN <code>wrong_IS</code> on real) and a gene other than the nearest reported first (12 and 10 FP <code>not_nearest_gene</code>).</li>
+<li><strong>Gene calling causes much of the curated gap.</strong> On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.709; 15 truth CDS were never called by pyfgs.</li>
+<li><strong>On the GFAs, eris’s own errors grow</strong> (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (<code>undetected</code>: 2, 10, 17), genes reported under a differently named IS (17 FN <code>wrong_IS</code> on real) and a gene other than the nearest reported first (14 and 11 FP <code>not_nearest_gene</code>).</li>
 <li>Downstream is weaker than upstream in most rows of both scores.</li>
 </ul>
 <section id="why-relations-are-missed-or-wrong" class="level2">
@@ -1732,7 +1735,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 </tbody>
 </table>
 <p>Miss causes of <code>not_found</code>: <code>budget</code> (found by the hops-20 run), <code>not_reported</code> (the gene was called but eris does not report it as this flank), <code>not_called</code> (curated only: no called gene matches the truth CDS).</p>
-<div id="3715e4ea" class="cell" data-execution_count="8">
+<div id="756b1882" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reasons(path, score, assembly):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Counts of TP/FN/FP by reason, with FN not_found split by miss cause."""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> pd.read_csv(path, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, keep_default_na<span class="op">=</span><span class="va">False</span>)</span>
@@ -1744,8 +1747,8 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>reason_table <span class="op">=</span> pd.concat(</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    [reasons(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/after/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/relations.tsv"</span>, <span class="st">"Curated"</span>, name) <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()] <span class="op">+</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    [reasons(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/neighbour/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/relations.tsv"</span>, <span class="st">"Assignment"</span>, name)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    [reasons(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/no_issen/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/relations.tsv"</span>, <span class="st">"Curated"</span>, name) <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()] <span class="op">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    [reasons(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/no_issen/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/assignment/relations.tsv"</span>, <span class="st">"Assignment"</span>, name)</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()], axis<span class="op">=</span><span class="dv">1</span>).fillna(<span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> {<span class="st">"TP"</span>: <span class="dv">0</span>, <span class="st">"FN"</span>: <span class="dv">1</span>, <span class="st">"FP"</span>: <span class="dv">2</span>}</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>reason_table <span class="op">=</span> reason_table.sort_index(key<span class="op">=</span><span class="kw">lambda</span> idx: idx.<span class="bu">map</span>(order) <span class="cf">if</span> idx.name <span class="op">==</span> <span class="st">"status"</span> <span class="cf">else</span> idx)</span>
@@ -1807,9 +1810,9 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">not_found (not_reported)</th>
-<td>4</td>
-<td>18</td>
-<td>34</td>
+<td>0</td>
+<td>16</td>
+<td>32</td>
 <td>0</td>
 <td>9</td>
 <td>7</td>
@@ -1819,15 +1822,15 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td>6</td>
-<td>14</td>
-<td>21</td>
+<td>2</td>
+<td>10</td>
+<td>17</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">wrong_IS</th>
 <td>1</td>
-<td>5</td>
-<td>11</td>
+<td>3</td>
+<td>9</td>
 <td>0</td>
 <td>2</td>
 <td>17</td>
@@ -1846,7 +1849,7 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <th data-quarto-table-cell-role="th">not_in_truth</th>
 <td>44</td>
 <td>35</td>
-<td>29</td>
+<td>30</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -1857,8 +1860,8 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <td>0</td>
 <td>0</td>
 <td>3</td>
-<td>12</td>
-<td>10</td>
+<td>14</td>
+<td>11</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">overcall</th>
@@ -1882,10 +1885,10 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 <th data-quarto-table-cell-role="th">wrong_IS</th>
 <td>2</td>
 <td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
 <td>3</td>
-<td>2</td>
-<td>2</td>
-<td>4</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">wrong_side</th>
@@ -1903,10 +1906,10 @@ erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule r
 </div>
 </div>
 <ul>
-<li><strong>Curated FNs are mostly <code>not_found</code></strong>, and on the GFAs mostly <code>not_reported</code>: pyfgs called the gene but eris reports a different one. On the complete FASTA the largest cause is <code>not_called</code> (15), a gene-calling miss.</li>
-<li><strong>Curated FPs are mostly <code>not_in_truth</code></strong> (44, 35, 29): eris’s first flank is a gene that is not a truth CDS of that IS on that side. The assignment score has no such reason, since its answer key is eris’s own nearest gene.</li>
-<li><strong>Assignment FNs on the GFAs are mostly <code>undetected</code></strong> (14 simulated, 21 real), then <code>wrong_IS</code> on the real-reads GFA (17): eris finds the gene on the right side but names the IS differently.</li>
-<li><strong>Assignment FPs</strong>: <code>not_nearest_gene</code> (3, 12, 10) is eris reporting a gene farther out first; the 4 <code>overcall</code>s are ISEc49 loci with no ISEc49 in the BED on every assembly.</li>
+<li><strong>Curated FNs are mostly <code>not_found</code></strong>, and on the GFAs mostly <code>not_reported</code> (16, 32): pyfgs called the gene but eris reports a different one. On the complete FASTA every <code>not_found</code> is <code>not_called</code> (15), a gene-calling miss.</li>
+<li><strong>Curated FPs are mostly <code>not_in_truth</code></strong> (44, 35, 30): eris’s first flank is a gene that is not a truth CDS of that IS on that side. The assignment score has no such reason, since its answer key is eris’s own nearest gene.</li>
+<li><strong>Assignment FNs on the GFAs are mostly <code>undetected</code></strong> (10 simulated, 17 real) and, on the real-reads GFA, as many <code>wrong_IS</code> (17): eris finds the gene on the right side but names the IS differently.</li>
+<li><strong>Assignment FPs</strong>: <code>not_nearest_gene</code> (3, 14, 11) is eris reporting a gene farther out first; the 4 <code>overcall</code>s are ISEc49 loci with no ISEc49 in the BED on every assembly.</li>
 </ul>
 
 

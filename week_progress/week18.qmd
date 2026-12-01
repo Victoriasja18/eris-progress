@@ -155,11 +155,15 @@ pd.DataFrame({(score, run.capitalize()): {name: agreement(score, run, a) for a, 
 # Precision & recall for the flanks (side)
 
 <!--
-Curated score: result/week18_flank_bands/after (unchanged by the band split).
-Assignment score, old any_copy: result/week18_flank_bands/after/.../assignment/any_copy.
-Assignment score, new rule (eris-validation, 2026-12-02): result/week18_flank_bands/neighbour, from
-erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule removed.
+ISSen10 and ISSen1 were removed from both truth BEDs and from ec958_IS_cds_relations.tsv (5 rows; the old file is
+data/ec958_IS_cds_relations.with_ISSen.tsv), then both scores were re-run: result/week18_flank_bands/no_issen.
+Assignment score, old any_copy: result/week18_flank_bands/after/.../assignment/any_copy (still with ISSen; its
+headline is unaffected because those relations were all `undetected`, which the headline leaves out).
+Assignment score, new rule (eris-validation, 2026-12-02): erisval assign on the eris d3ce456 h3 run; own_copy is
+dropped and --edge-rule removed.
 -->
+
+ISSen10 and ISSen1 should not be in the truth, so they are now removed from both truth BEDs and from the curated relations (5 rows). This raises curated recall (complete 0.812 → 0.841, simulated 0.638 → 0.667, real 0.513 → 0.531), since all their relations were misses, and lowers the assignment score's `undetected` by 4 on every assembly; the assignment headline does not change, because `undetected` is already left out of it.
 
 The **curated score** asks "are these the right genes?" (eris against the curated RefSeq relations, so gene-calling errors count). The **assignment score** asks "did eris attach its own genes to the right side of the right IS?" (the answer key is the nearest gene eris itself called, so gene-calling errors cannot count).
 
@@ -173,10 +177,10 @@ def side_rows(path, a, score):
 
 
 side = pd.concat(
-    [side_rows(f"{BANDS_DIR}/after/EC958/{a}/metrics.tsv", a, "Curated") for a in ASSEMBLY_NAMES] +
+    [side_rows(f"{BANDS_DIR}/no_issen/EC958/{a}/metrics.tsv", a, "Curated") for a in ASSEMBLY_NAMES] +
     [side_rows(f"{BANDS_DIR}/after/EC958/{a}/assignment/any_copy/metrics.tsv", a, "Assignment, old any_copy")
      for a in ASSEMBLY_NAMES] +
-    [side_rows(f"{BANDS_DIR}/neighbour/EC958/{a}/metrics.tsv", a, "Assignment, neighbour accepted")
+    [side_rows(f"{BANDS_DIR}/no_issen/EC958/{a}/assignment/metrics.tsv", a, "Assignment, neighbour accepted")
      for a in ASSEMBLY_NAMES])
 side.set_index(["score", "assembly", "class"]).round(3)
 ```
@@ -189,8 +193,8 @@ both.loc[list(ASSEMBLY_NAMES.values()), ["Curated", "Assignment, old any_copy", 
 ```
 
 - **Accepting the neighbour's gene** turns the old `any_copy` FPs where eris reported a neighbouring IS's transposase into TPs: precision 0.900 → 0.942 on the complete FASTA, 0.773 → 0.800 simulated and 0.797 → 0.810 real. Relations found through the neighbour: 5, 3 and 1. On the complete FASTA these are the tandem IS30/IS600 and ISEc9/IS5 pairs and one IS26 on the plasmid. The numbers equal the old `own_copy` exactly.
-- **Gene calling causes much of the curated gap.** On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.699; 15 truth CDS were never called by pyfgs.
-- **On the GFAs, eris's own errors grow** (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (`undetected`: 6, 14, 21), genes reported under a differently named IS (17 FN `wrong_IS` on real) and a gene other than the nearest reported first (12 and 10 FP `not_nearest_gene`).
+- **Gene calling causes much of the curated gap.** On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.709; 15 truth CDS were never called by pyfgs.
+- **On the GFAs, eris's own errors grow** (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (`undetected`: 2, 10, 17), genes reported under a differently named IS (17 FN `wrong_IS` on real) and a gene other than the nearest reported first (14 and 11 FP `not_nearest_gene`).
 - Downstream is weaker than upstream in most rows of both scores.
 
 ## Why relations are missed or wrong
@@ -224,8 +228,8 @@ def reasons(path, score, assembly):
 
 
 reason_table = pd.concat(
-    [reasons(f"{BANDS_DIR}/after/EC958/{a}/relations.tsv", "Curated", name) for a, name in ASSEMBLY_NAMES.items()] +
-    [reasons(f"{BANDS_DIR}/neighbour/EC958/{a}/relations.tsv", "Assignment", name)
+    [reasons(f"{BANDS_DIR}/no_issen/EC958/{a}/relations.tsv", "Curated", name) for a, name in ASSEMBLY_NAMES.items()] +
+    [reasons(f"{BANDS_DIR}/no_issen/EC958/{a}/assignment/relations.tsv", "Assignment", name)
      for a, name in ASSEMBLY_NAMES.items()], axis=1).fillna(0).astype(int)
 order = {"TP": 0, "FN": 1, "FP": 2}
 reason_table = reason_table.sort_index(key=lambda idx: idx.map(order) if idx.name == "status" else idx)
@@ -233,7 +237,7 @@ reason_table.columns = pd.MultiIndex.from_tuples(reason_table.columns, names=["s
 reason_table
 ```
 
-- **Curated FNs are mostly `not_found`**, and on the GFAs mostly `not_reported`: pyfgs called the gene but eris reports a different one. On the complete FASTA the largest cause is `not_called` (15), a gene-calling miss.
-- **Curated FPs are mostly `not_in_truth`** (44, 35, 29): eris's first flank is a gene that is not a truth CDS of that IS on that side. The assignment score has no such reason, since its answer key is eris's own nearest gene.
-- **Assignment FNs on the GFAs are mostly `undetected`** (14 simulated, 21 real), then `wrong_IS` on the real-reads GFA (17): eris finds the gene on the right side but names the IS differently.
-- **Assignment FPs**: `not_nearest_gene` (3, 12, 10) is eris reporting a gene farther out first; the 4 `overcall`s are ISEc49 loci with no ISEc49 in the BED on every assembly.
+- **Curated FNs are mostly `not_found`**, and on the GFAs mostly `not_reported` (16, 32): pyfgs called the gene but eris reports a different one. On the complete FASTA every `not_found` is `not_called` (15), a gene-calling miss.
+- **Curated FPs are mostly `not_in_truth`** (44, 35, 30): eris's first flank is a gene that is not a truth CDS of that IS on that side. The assignment score has no such reason, since its answer key is eris's own nearest gene.
+- **Assignment FNs on the GFAs are mostly `undetected`** (10 simulated, 17 real) and, on the real-reads GFA, as many `wrong_IS` (17): eris finds the gene on the right side but names the IS differently.
+- **Assignment FPs**: `not_nearest_gene` (3, 14, 11) is eris reporting a gene farther out first; the 4 `overcall`s are ISEc49 loci with no ISEc49 in the BED on every assembly.

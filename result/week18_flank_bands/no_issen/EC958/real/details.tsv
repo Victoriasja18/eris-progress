@@ -1,0 +1,14 @@
+genome	assembly_type	dimension	class	metric	value
+EC958	real	side	both	pooled_recall	0.54
+EC958	real	side	both	wrong_side	1.0
+EC958	real	side	both	wrong_IS	9.0
+EC958	real	side	both	miss_budget	0.0
+EC958	real	side	both	miss_not_reported	42.0
+EC958	real	side	both	miss_not_called	11.0
+EC958	real	side	both	unplaceable	9.0
+EC958	real	distance	all	n	60.0
+EC958	real	distance	all	agreement	0.583
+EC958	real	distance	all	median_abs_error	0.0
+EC958	real	distance	all	max_abs_error	186.0
+EC958	real	distance	all	within_10bp	0.717
+EC958	real	distance	all	within_50bp	0.85

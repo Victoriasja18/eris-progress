@@ -1,0 +1,9 @@
+genome	assembly_type	dimension	class	TP	FN	TP_calls	FP	precision	recall	f1
+EC958	real	side	upstream	35	22	24	22	0.522	0.614	0.564
+EC958	real	side	downstream	25	31	17	20	0.459	0.446	0.453
+EC958	real	side	both	60	53	41	42	0.494	0.531	0.512
+EC958	real	distance	overlapping	1	10	1	9	0.1	0.091	0.095
+EC958	real	distance	near	23	12	23	9	0.719	0.657	0.687
+EC958	real	distance	far_151-300	6	3	6	5	0.545	0.667	0.6
+EC958	real	distance	far_301-500	1	0	1	2	0.333	1.0	0.5
+EC958	real	distance	far_over_500	4	0	4	0	1.0	1.0	1.0

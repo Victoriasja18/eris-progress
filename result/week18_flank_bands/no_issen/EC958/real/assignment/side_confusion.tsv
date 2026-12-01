@@ -1,0 +1,4 @@
+expected	upstream	downstream	not_reported
+upstream	41	0	18
+downstream	0	31	23
+no_expected	9	9	0

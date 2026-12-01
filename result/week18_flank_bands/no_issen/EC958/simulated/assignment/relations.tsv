@@ -1,0 +1,171 @@
+kind	status	reason	group	side	gene	neighbour_genes	copies	expected_distance	via_neighbour	eris_locus	eris_target	eris_side	eris_context	eris_hops	eris_distance	eris_placement	miss_cause	expected_band	eris_band	distance_band_ok	distance_error
+relation	TP		ISEc23	upstream	1244758_98591_98987		ISEc23_1	-32.0	False	locus_split_fdff0998	ISEc23_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0			overlapping	near	False	0.0
+relation	FN	not_found	ISEc23	downstream	1243328_66_579		ISEc23_1	-44.0									not_reported				
+relation	TP		MITEEc1	downstream	1245056_120077_121511		MITEEc1_1	3.0	False	locus_cacffb01	MITEEc1_IS630_unknown	downstream	DOWNSTREAM	0.0	3.0			near	near	True	0.0
+relation	TP		MITEEc1	upstream	1245056_117633_119895		MITEEc1_1	56.0	False	locus_cacffb01	MITEEc1_IS630_unknown	upstream	UPSTREAM	0.0	56.0			near	near	True	0.0
+relation	TP		ISCfr4	upstream	1245002_70998_71316		ISCfr4	79.0	False	locus_40ecc9ae	ISCfr4_IS30_unknown	upstream	UPSTREAM	0.0	109.0			near	near	True	30.0
+relation	TP		ISCfr4	downstream	1245002_72312_74970		ISCfr4	74.0	False	locus_40ecc9ae	ISCfr4_IS30_unknown	downstream	DOWNSTREAM	0.0	193.0			near	far_151-300	False	119.0
+relation	TP		ISEc24	downstream	1245002_77958_78045		ISEc24	37.0	False	locus_616e3216	ISEc24_IS3_IS51	downstream	DOWNSTREAM	0.0	37.0			near	near	True	0.0
+relation	TP		ISEc24	upstream	1245002_79363_80539		ISEc24	51.0	False	locus_616e3216	ISEc24_IS3_IS51	upstream	UPSTREAM	0.0	51.0			near	near	True	0.0
+relation	TP		IS4	downstream	1245002_123126_124332		IS4	-1061.0	False	locus_c2b8072a	IS4_IS4_IS4	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS4	upstream	1245002_124456_127132		IS4	40.0	False	locus_c2b8072a	IS4_IS4_IS4	upstream	UPSTREAM	0.0	40.0			near	near	True	0.0
+relation	FN	not_found	ISEc12	downstream	1244454_572_641,1245022_138860_138929		ISEc12_1	-46.0									not_reported				
+relation	TP		ISEc1	upstream	1245096_45535_45655		ISEc1	335.0	False	locus_cb498e32	ISEc1_ISAs1_unknown	upstream	UPSTREAM	0.0	335.0			far_301-500	far_301-500	True	0.0
+relation	TP		ISEc1	downstream	1245096_47341_47911		ISEc1	60.0	False	locus_cb498e32	ISEc1_ISAs1_unknown	downstream	DOWNSTREAM	0.0	60.0			near	near	True	0.0
+relation	TP		IS1397	downstream	1245026_272_1019		IS1397_1	161.0	False	locus_split_6dacc655	IS1397_IS3_IS150_stitched	downstream	DOWNSTREAM	0.0	161.0			far_151-300	far_151-300	True	0.0
+relation	TP		IS1397	upstream	1244964_168_1179		IS1397_1	58.0	False	locus_split_6dacc655	IS1397_IS3_IS150_stitched	upstream	UPSTREAM	1.0	58.0			near	near	True	0.0
+relation	FN	undetected	IS609	upstream	1244578_148_646		IS609_1	-74.0									not_reported				
+relation	FN	undetected	IS609	downstream	1244458_192_717		IS609_1	-357.0									not_reported				
+relation	FN	undetected	IS1397	downstream	1244458_31424_31544		IS1397_2	-76.0									not_reported				
+relation	TP		IS1397	upstream	1244664_4570_5221		IS1397_2	209.0	False	locus_split_6dacc655	IS1397_IS3_IS150_stitched	upstream	UPSTREAM	1.0	209.0			far_151-300	far_151-300	True	0.0
+relation	FN	not_found	IS200	downstream	1244018_137_395		IS200C_1	-19.0									not_reported				
+relation	TP		IS200	upstream	1244910_217_817		IS200C_1	55.0	False	locus_split_b3889a11	IS200C_IS200/IS605_IS200_stitched	upstream	UPSTREAM	0.0	55.0			near	near	True	0.0
+relation	TP		ISEc38	downstream	1245062_65792_65912		ISEc38	30.0	False	locus_fc906caf	ISEc38_ISL3_unknown	downstream	DOWNSTREAM	0.0	30.0			near	near	True	0.0
+relation	TP		ISEc38	upstream	1245062_67873_68329		ISEc38	209.0	False	locus_fc906caf	ISEc38_ISL3_unknown	upstream	UPSTREAM	0.0	209.0			far_151-300	far_151-300	True	0.0
+relation	TP		ISEc20	upstream	1244402_17063_17297		ISEc20	0.0	False	locus_2b44ed16	ISEc20_IS110_unknown	upstream	UPSTREAM	0.0	0.0			near	near	True	0.0
+relation	TP		ISEc20	downstream	1244402_15233_15512		ISEc20	92.0	False	locus_2b44ed16	ISEc20_IS110_unknown	downstream	DOWNSTREAM	0.0	92.0			near	near	True	0.0
+relation	TP		IS100	downstream	1244402_13521_13653		IS100kyp	-57.0	False	locus_4f41ca70	IS100kyp_IS21_unknown	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS100	upstream	1244402_11528_11771		IS100kyp	-60.0	False	locus_4f41ca70	IS100kyp_IS21_unknown	upstream	OVERLAPPING_START	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		ISEc23	upstream	1244402_39_2199		ISEc23_2	-71.0	False	locus_split_fdff0998	ISEc23_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0			overlapping	near	False	0.0
+relation	FN	undetected	ISEc23	downstream	1243458_2549_2825		ISEc23_2	29.0									not_reported				
+relation	TP		ISEc12	upstream	1243458_31_553		ISEc12_2	-80.0	False	locus_split_cfae7b17	ISEc12_IS21_unknown_stitched	upstream	UPSTREAM	1.0	0.0			overlapping	near	False	0.0
+relation	FN	not_found	ISEc12	downstream	1240840_118_457		ISEc12_2	34.0									not_reported				
+relation	TP		IS200	downstream	1245088_157_1633		IS200C_1	1.0	False	locus_split_b3889a11	IS200C_IS200/IS605_IS200_stitched	downstream	DOWNSTREAM	0.0	1.0			near	near	True	0.0
+relation	FN	not_found	IS200	upstream	1245038_237_1596		IS200C_1	75.0									not_reported				
+relation	TP		IS1A	downstream	1245038_98886_99339		IS1A_1	-14.0	False	locus_1a198e2a	IS1R_IS1_unknown	downstream	DOWNSTREAM	2.0	157.0			overlapping	far_151-300	False	157.0
+relation	TP		IS1A	upstream	1245046_511491_512118		IS1A_1	-22.0	False	locus_1a198e2a	IS1R_IS1_unknown	upstream	UPSTREAM	2.0	128.0			overlapping	near	False	128.0
+relation	TP		ISEc12	downstream	1245022_137055_138858		ISEc12_3	-10.0	False	locus_split_cfae7b17	ISEc12_IS21_unknown_stitched	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		MITEEc1	downstream	1245022_15965_17045		MITEEc1_2	28.0	False	locus_0127f843	MITEEc1_IS630_unknown	downstream	DOWNSTREAM	0.0	28.0			near	near	True	0.0
+relation	TP		MITEEc1	upstream	1245022_14588_15752		MITEEc1_2	63.0	False	locus_0127f843	MITEEc1_IS630_unknown	upstream	UPSTREAM	0.0	63.0			near	near	True	0.0
+relation	TP		IS1A	upstream	1203713_2_83,1242046_28_220,1244706_5974_6055		IS1A_2	101.0	False	locus_split_daba263e	IS1A_IS1_unknown_stitched	upstream	UPSTREAM	0.0	101.0			near	near	True	0.0
+relation	TP		IS1A	downstream	1236016_211_325		IS1A_2	100.0	False	locus_split_daba263e	IS1A_IS1_unknown_stitched	downstream	DOWNSTREAM	0.0	1045.0			near	far_over_500	False	945.0
+relation	TP		IS1A	downstream	1236016_1227_1353		IS1A_3	17.0	False	locus_split_daba263e	IS1A_IS1_unknown_stitched	downstream	DOWNSTREAM	0.0	17.0			near	near	True	0.0
+relation	TP		IS1A	upstream	1244936_3023_3293		IS1A_3	-27.0	False	locus_1a198e2a	IS1R_IS1_unknown	upstream	UPSTREAM	2.0	123.0			overlapping	near	False	123.0
+relation	TP		IS3411	downstream	1244936_967_1048		IS1203	-77.0	False	locus_0175b898	IS1203_IS3_IS51	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS3411	upstream	1243600_18432_18540		IS1203	36.0	False	locus_0175b898	IS1203_IS3_IS51	upstream	UPSTREAM	2.0	302.0			near	far_301-500	False	266.0
+relation	TP		ISKox3	downstream	1243600_18181_18358		ISKox3	262.0	False	locus_bab395fb	ISKox3_ISL3_unknown	downstream	DOWNSTREAM	0.0	262.0			far_151-300	far_151-300	True	0.0
+relation	TP		ISKox3	upstream	1243600_17022_17184		ISKox3	-43.0	False	locus_bab395fb	ISKox3_ISL3_unknown	upstream	OVERLAPPING_START	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS30	upstream	1228204_2_239,1242602_1298_1439		IS30	-41.0	False	locus_461692b2	IS30_IS30_unknown	upstream	OVERLAPPING_START	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS30	downstream	1242486_318_774	1243758_1_889	IS30	8.0	True	locus_461692b2	IS30_IS30_unknown	downstream	DOWNSTREAM	1.0	8.0			near	near	True	0.0
+relation	FN	undetected	IS600	upstream	1242602_1298_1439	1242602_125_1277	ISSd1	1178.0									not_reported				
+relation	FN	undetected	IS600	downstream	1242486_318_774		ISSd1	-32.0									not_reported				
+relation	TP		ISEch14	upstream	1135873_1_76		ISEch14	7.0	False	locus_108f79c7	ISEch14_IS3_IS150	upstream	UPSTREAM	1.0	7.0			near	near	True	0.0
+relation	TP		ISEch14	downstream	1244674_18801_19005		ISEch14	-22.0	False	locus_108f79c7	ISEch14_IS3_IS150	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS2	downstream	1244674_13199_13304		IS2	199.0	False	locus_42f1bc88	IS2_IS3_IS2	downstream	DOWNSTREAM	0.0	199.0			far_151-300	far_151-300	True	0.0
+relation	TP		IS2	upstream	1244674_10619_11609		IS2	60.0	False	locus_42f1bc88	IS2_IS3_IS2	upstream	UPSTREAM	0.0	60.0			near	near	True	0.0
+relation	TP		IS682	upstream	1244674_2074_2278		IS682	-62.0	False	locus_27ecec54	IS682_IS66_unknown	upstream	OVERLAPPING_START	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS682	downstream	1244674_143_1244		IS682	-1099.0	False	locus_27ecec54	IS682_IS66_unknown	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	FN	wrong_IS	ISEc22	upstream	1244674_143_1244		ISEc22	-18.0		locus_27ecec54	IS682_IS66_unknown	downstream	OVERLAPPING_END	0.0	0.0		not_reported				
+relation	TP		ISEc22	downstream	1243212_1_112		ISEc22	31.0	False	locus_82250fcd	ISEc22_IS66_unknown	downstream	DOWNSTREAM	0.0	31.0			near	near	True	0.0
+relation	TP		ISEc10	upstream	1244994_5664_5760		ISEc10	95.0	False	locus_5b5ec281	ISEc10_IS21_unknown	upstream	UPSTREAM	0.0	95.0			near	near	True	0.0
+relation	TP		ISEc10	downstream	1244994_8825_9809		ISEc10	561.0	False	locus_5b5ec281	ISEc10_IS21_unknown	downstream	DOWNSTREAM	0.0	561.0			far_over_500	far_over_500	True	0.0
+relation	TP		ISEc52	upstream	1244994_202815_203649		ISEc52_2	45.0	False	locus_split_1451e60e	ISEc52_IS3_IS3_stitched	upstream	UPSTREAM	1.0	45.0			near	near	True	0.0
+relation	TP		IS609	downstream	1244570_53350_54235		IS609_2	79.0	False	locus_split_a5cea2b2	IS609_IS200/IS605_IS605_stitched	downstream	DOWNSTREAM	0.0	79.0			near	near	True	0.0
+relation	FN	not_found	IS609	upstream	1244764_135241_135442		IS609_2	-184.0									not_reported				
+relation	TP		IS1X1	downstream	1244706_920_3302		IS1F_1	581.0	False	locus_split_be4a2bef	IS1F_IS1_unknown_stitched	downstream	DOWNSTREAM	0.0	582.0			far_over_500	far_over_500	True	1.0
+relation	TP		IS1X1	upstream	1245106_18249_18561		IS1F_1	-27.0	False	locus_split_be4a2bef	IS1F_IS1_unknown_stitched	upstream	UPSTREAM	1.0	0.0			overlapping	near	False	0.0
+relation	FN	undetected	IS3411	downstream	1245106_114_594		IS629	-415.0									not_reported				
+relation	TP		IS3411	upstream	1244656_357_903		IS629	3.0	False	locus_0175b898	IS1203_IS3_IS51	upstream	UPSTREAM	2.0	269.0			near	far_151-300	False	266.0
+relation	TP		ISCro1	upstream	1244656_10988_11294		ISCro1	542.0	False	locus_7b8714ae	ISCro1_IS66_unknown	upstream	UPSTREAM	0.0	542.0			far_over_500	far_over_500	True	0.0
+relation	TP		ISCro1	downstream	1244656_14651_14843		ISCro1	116.0	False	locus_7b8714ae	ISCro1_IS66_unknown	downstream	DOWNSTREAM	0.0	116.0			near	near	True	0.0
+relation	TP		IS21	downstream	1244656_15409_15805		IS21	10.0	False	locus_f348ef7e	IS21_IS21_unknown	downstream	DOWNSTREAM	0.0	10.0			near	near	True	0.0
+relation	TP		IS21	upstream	1244656_17931_18486		IS21	-15.0	False	locus_f348ef7e	IS21_IS21_unknown	upstream	OVERLAPPING_START	0.0	0.0			overlapping	overlapping	True	0.0
+relation	FN	not_found	ISEc23	upstream	1245118_79_268		ISEc23_3	-32.0									not_reported				
+relation	TP		ISEc23	downstream	1245048_350_1364		ISEc23_3	240.0	False	locus_split_fdff0998	ISEc23_IS66_unknown_stitched	downstream	DOWNSTREAM	0.0	240.0			far_151-300	far_151-300	True	0.0
+relation	TP		ISEc9	upstream	1245048_8485_9829		ISEc9	93.0	False	locus_3cbac74a	ISEc9_IS1380_unknown	upstream	UPSTREAM	0.0	93.0			near	near	True	0.0
+relation	TP		ISEc9	downstream	1245048_12558_12690	1245048_11576_12557	ISEc9	146.0	True	locus_3cbac74a	ISEc9_IS1380_unknown	downstream	DOWNSTREAM	0.0	145.0			near	near	True	1.0
+relation	TP		IS5	downstream	1245048_8485_9829	1245048_10108_11371	IS5	59.0	True	locus_ac198e47	IS5_IS5_IS5	downstream	DOWNSTREAM	0.0	59.0			near	near	True	0.0
+relation	TP		IS5	upstream	1245048_12558_12690		IS5	-67.0	False	locus_ac198e47	IS5_IS5_IS5	upstream	OVERLAPPING_START	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		IS600	downstream	1245048_14094_14771		IS600	104.0	False	locus_split_6c166c5e	IS600_IS3_IS3_stitched	downstream	DOWNSTREAM	0.0	104.0			near	near	True	0.0
+relation	FN	wrong_IS	IS600	upstream	1206755_157_400		IS600	-49.0		locus_461692b2	IS30_IS30_unknown	upstream	UPSTREAM	2.0	278.0		not_reported				
+relation	FN	undetected	ISEc52	upstream	1206755_157_400		ISEc52_3	-194.0									not_reported				
+relation	FN	undetected	ISEc52	downstream	1244890_86_500		ISEc52_3	-78.0									not_reported				
+relation	TP		IS1X1	upstream	1244890_8784_8865		IS1F_2	-27.0	False	locus_split_be4a2bef	IS1F_IS1_unknown_stitched	upstream	UPSTREAM	1.0	0.0			overlapping	near	False	0.0
+relation	FN	undetected	IS1X1	downstream	1244320_2878_2998		IS1F_2	59.0									not_reported				
+relation	TP		ISEc8	downstream	1244320_1031_1139		ISEc8	91.0	False	locus_split_1b56fc45	ISEc8_IS66_unknown_stitched	downstream	DOWNSTREAM	0.0	91.0			near	near	True	0.0
+relation	TP		ISEc8	upstream	1245098_659_788		ISEc8	-45.0	False	locus_split_1b56fc45	ISEc8_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0			overlapping	near	False	0.0
+relation	FN	not_found	ISEc12	upstream	1244912_32_491,46145_27_111		ISEc12_1,ISEc12_3,ISEc12_4	-38.0									not_reported				
+relation	FN	not_found	ISEc12	downstream	1244454_397_511		ISEc12_4	49.0									not_reported				
+relation	TP		ISEc52	downstream	1236636_0_156,1245024_32450_32558,1245052_107_566		ISEc52_2,ISEc52_4	-155.0	False	locus_split_1451e60e	ISEc52_IS3_IS3_stitched	downstream	OVERLAPPING_END	0.0	0.0			overlapping	overlapping	True	0.0
+relation	TP		ISEc52	upstream	1244638_73050_74094		ISEc52_4	53.0	False	locus_split_1451e60e	ISEc52_IS3_IS3_stitched	upstream	UPSTREAM	1.0	53.0			near	near	True	0.0
+relation	TP		ISEc53	downstream	1244638_68105_68237		ISEc53	177.0	False	locus_748f26a3	ISEc53_ISL3_unknown	downstream	DOWNSTREAM	0.0	177.0			far_151-300	far_151-300	True	0.0
+relation	TP		ISEc53	upstream	1244638_65635_65995		ISEc53	48.0	False	locus_748f26a3	ISEc53_ISL3_unknown	upstream	UPSTREAM	0.0	48.0			near	near	True	0.0
+flank	TP		ISEc23	upstream	1244402_39_2199		ISEc23_2	-71.0		locus_split_fdff0998	ISEc23_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:2263744-2265904(+)					
+flank	TP		ISEc23	upstream	1244758_98591_98987		ISEc23_1	-32.0		locus_split_fdff0998	ISEc23_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:233363-233759(-)					
+flank	TP		ISEc23	downstream	1245048_350_1364		ISEc23_3	240.0		locus_split_fdff0998	ISEc23_IS66_unknown_stitched	downstream	DOWNSTREAM	0.0	240.0	HG941718.1:4927860-4928874(-)					
+flank	FP	not_nearest_gene	ISEc8	upstream	1242486_0_270					locus_split_1b56fc45	ISEc8_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:3315775-3316045(-)					
+flank	TP		ISEc8	upstream	1245098_659_788		ISEc8	-45.0		locus_split_1b56fc45	ISEc8_IS66_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:4958244-4958373(-)					
+flank	TP		ISEc8	downstream	1244320_1031_1139		ISEc8	91.0		locus_split_1b56fc45	ISEc8_IS66_unknown_stitched	downstream	DOWNSTREAM	0.0	91.0	HG941718.1:4955801-4955909(-)					
+flank	TP		IS1397	upstream	1244964_168_1179		IS1397_1	58.0		locus_split_6dacc655	IS1397_IS3_IS150_stitched	upstream	UPSTREAM	1.0	58.0	HG941718.1:1999057-2000068(-)					
+flank	TP		IS1397	upstream	1244664_4570_5221		IS1397_2	209.0		locus_split_6dacc655	IS1397_IS3_IS150_stitched	upstream	UPSTREAM	1.0	209.0	HG941718.1:2137006-2137657(+)					
+flank	TP		IS1397	downstream	1245026_272_1019		IS1397_1	161.0		locus_split_6dacc655	IS1397_IS3_IS150_stitched	downstream	DOWNSTREAM	0.0	161.0	HG941718.1:1996659-1997406(+)					
+flank	FP	wrong_side	IS609	upstream	1244458_192_717					locus_split_a5cea2b2	IS609_IS200/IS605_IS605_stitched	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:2104089-2104614(+)					
+flank	TP		IS609	downstream	1244570_53350_54235		IS609_2	79.0		locus_split_a5cea2b2	IS609_IS200/IS605_IS605_stitched	downstream	DOWNSTREAM	0.0	79.0	HG941718.1:3819349-3820234(+)					
+flank	TP		ISEc52	upstream	1244994_202815_203649		ISEc52_2	45.0		locus_split_1451e60e	ISEc52_IS3_IS3_stitched	upstream	UPSTREAM	1.0	45.0	HG941718.1:3557486-3558320(-)					
+flank	TP		ISEc52	upstream	1244638_73050_74094		ISEc52_4	53.0		locus_split_1451e60e	ISEc52_IS3_IS3_stitched	upstream	UPSTREAM	1.0	53.0	HG941718.1:5008647-5009691(+)					
+flank	TP		ISEc52	downstream	1236636_0_156		ISEc52_2,ISEc52_4	-155.0		locus_split_1451e60e	ISEc52_IS3_IS3_stitched	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:5007343-5007499(+)					
+flank	TP		IS200	upstream	1244910_217_817		IS200C_1	55.0		locus_split_b3889a11	IS200C_IS200/IS605_IS200_stitched	upstream	UPSTREAM	0.0	55.0	HG941718.1:2143187-2143787(-)					
+flank	TP		IS200	downstream	1245088_157_1633		IS200C_1	1.0		locus_split_b3889a11	IS200C_IS200/IS605_IS200_stitched	downstream	DOWNSTREAM	0.0	1.0	HG941718.1:2283365-2284841(+)					
+flank	TP		IS1A	upstream	1203713_2_83		IS1A_2	101.0		locus_split_daba263e	IS1A_IS1_unknown_stitched	upstream	UPSTREAM	0.0	101.0	HG941718.1:3287937-3288018(+)					
+flank	TP		IS1A	downstream	1236016_1227_1353		IS1A_3	17.0		locus_split_daba263e	IS1A_IS1_unknown_stitched	downstream	DOWNSTREAM	0.0	17.0	HG941718.1:3290003-3290129(+)					
+flank	FP	not_nearest_gene	IS1X1	upstream	1244890_8880_8946					locus_split_be4a2bef	IS1F_IS1_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:4140738-4140804(+)					
+flank	FP	not_nearest_gene	IS1X1	upstream	1245106_18576_18642					locus_split_be4a2bef	IS1F_IS1_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:4140738-4140804(+)					
+flank	TP		IS1X1	downstream	1244706_920_3302		IS1F_1	581.0		locus_split_be4a2bef	IS1F_IS1_unknown_stitched	downstream	DOWNSTREAM	0.0	582.0	HG941718.1:4137114-4139496(+)					
+flank	FP	not_nearest_gene	IS600	upstream	1243600_193_367					locus_split_6c166c5e	IS600_IS3_IS3_stitched	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:3312655-3312829(+)					
+flank	TP		IS600	downstream	1245048_14094_14771		IS600	104.0		locus_split_6c166c5e	IS600_IS3_IS3_stitched	downstream	DOWNSTREAM	0.0	104.0	HG941718.1:4941604-4942281(-)					
+flank	FP	not_nearest_gene	ISEc12	upstream	1233030_1_316					locus_split_cfae7b17	ISEc12_IS21_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:4971566-4971881(+)					
+flank	TP		ISEc12	upstream	1243458_31_553		ISEc12_2	-80.0		locus_split_cfae7b17	ISEc12_IS21_unknown_stitched	upstream	UPSTREAM	1.0	0.0	HG941718.1:2270666-2271188(+)					
+flank	TP		ISEc12	downstream	1245022_137055_138858		ISEc12_3	-10.0		locus_split_cfae7b17	ISEc12_IS21_unknown_stitched	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:3114393-3116196(+)					
+flank	TP		IS30	upstream	1242602_1298_1439		IS30	-41.0		locus_461692b2	IS30_IS30_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:3313043-3313184(-)					
+flank	FP	not_nearest_gene	IS30	downstream	1242602_2_80					locus_461692b2	IS30_IS30_unknown	downstream	DOWNSTREAM	0.0	38.0	HG941718.1:4943209-4943287(+)					
+flank	FP	not_nearest_gene	ISEc22	upstream	1240608_0_192					locus_82250fcd	ISEc22_IS66_unknown	upstream	UPSTREAM	1.0	0.0	HG941718.1:3336944-3337136(+)					
+flank	TP		ISEc22	downstream	1243212_1_112		ISEc22	31.0		locus_82250fcd	ISEc22_IS66_unknown	downstream	DOWNSTREAM	0.0	31.0	HG941718.1:3338149-3338260(+)					
+flank	TP		ISKox3	upstream	1243600_17022_17184		ISKox3	-43.0		locus_bab395fb	ISKox3_ISL3_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:3295838-3296000(-)					
+flank	TP		ISKox3	downstream	1243600_18181_18358		ISKox3	262.0		locus_bab395fb	ISKox3_ISL3_unknown	downstream	DOWNSTREAM	0.0	262.0	HG941718.1:3294664-3294841(-)					
+flank	TP		IS100	upstream	1244402_11528_11771		IS100kyp	-60.0		locus_4f41ca70	IS100kyp_IS21_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:2254172-2254415(-)					
+flank	TP		IS100	downstream	1244402_13521_13653		IS100kyp	-57.0		locus_4f41ca70	IS100kyp_IS21_unknown	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:2252290-2252422(+)					
+flank	TP		ISEc20	upstream	1244402_17063_17297		ISEc20	0.0		locus_2b44ed16	ISEc20_IS110_unknown	upstream	UPSTREAM	0.0	0.0	HG941718.1:2248646-2248880(-)					
+flank	TP		ISEc20	downstream	1244402_15233_15512		ISEc20	92.0		locus_2b44ed16	ISEc20_IS110_unknown	downstream	DOWNSTREAM	0.0	92.0	HG941718.1:2250431-2250710(+)					
+flank	TP		ISEc53	upstream	1244638_65635_65995		ISEc53	48.0		locus_748f26a3	ISEc53_ISL3_unknown	upstream	UPSTREAM	0.0	48.0	HG941718.1:5016746-5017106(+)					
+flank	TP		ISEc53	downstream	1244638_68105_68237		ISEc53	177.0		locus_748f26a3	ISEc53_ISL3_unknown	downstream	DOWNSTREAM	0.0	177.0	HG941718.1:5014504-5014636(-)					
+flank	FP	overcall	ISEc49	upstream	1244656_1815_2199					locus_edfcab4a	ISEc49_IS66_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:4161107-4161491(-)					
+flank	FP	overcall	ISEc49	downstream	1244656_1060_1693					locus_edfcab4a	ISEc49_IS66_unknown	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:4160352-4160985(-)					
+flank	FP	overcall	ISEc49	upstream	1244656_4152_4740					locus_9122457c	ISEc49_IS66_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:4163444-4164032(-)					
+flank	FP	overcall	ISEc49	downstream	1244656_2514_3102					locus_9122457c	ISEc49_IS66_unknown	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:4161806-4162394(-)					
+flank	TP		ISCro1	upstream	1244656_10988_11294		ISCro1	542.0		locus_7b8714ae	ISCro1_IS66_unknown	upstream	UPSTREAM	0.0	542.0	HG941718.1:4170280-4170586(-)					
+flank	TP		ISCro1	downstream	1244656_14651_14843		ISCro1	116.0		locus_7b8714ae	ISCro1_IS66_unknown	downstream	DOWNSTREAM	0.0	116.0	HG941718.1:4173943-4174135(-)					
+flank	TP		IS21	upstream	1244656_17931_18486		IS21	-15.0		locus_f348ef7e	IS21_IS21_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:4177223-4177778(-)					
+flank	TP		IS21	downstream	1244656_15409_15805		IS21	10.0		locus_f348ef7e	IS21_IS21_unknown	downstream	DOWNSTREAM	0.0	10.0	HG941718.1:4174701-4175097(-)					
+flank	TP		IS682	upstream	1244674_2074_2278		IS682	-62.0		locus_27ecec54	IS682_IS66_unknown	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:3334411-3334615(-)					
+flank	TP		IS682	downstream	1244674_143_1244		IS682	-1099.0		locus_27ecec54	IS682_IS66_unknown	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:3335445-3336546(+)					
+flank	TP		IS2	upstream	1244674_10619_11609		IS2	60.0		locus_42f1bc88	IS2_IS3_IS2	upstream	UPSTREAM	0.0	60.0	HG941718.1:3325080-3326070(-)					
+flank	TP		IS2	downstream	1244674_13199_13304		IS2	199.0		locus_42f1bc88	IS2_IS3_IS2	downstream	DOWNSTREAM	0.0	199.0	HG941718.1:3323385-3323490(+)					
+flank	TP		ISEch14	upstream	1135873_1_76		ISEch14	7.0		locus_108f79c7	ISEch14_IS3_IS150	upstream	UPSTREAM	1.0	7.0	HG941718.1:3316017-3316092(+)					
+flank	TP		ISEch14	downstream	1244674_18801_19005		ISEch14	-22.0		locus_108f79c7	ISEch14_IS3_IS150	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:3317684-3317888(-)					
+flank	FP	not_nearest_gene	IS3411	upstream	1243600_18630_18927					locus_0175b898	IS1203_IS3_IS51	upstream	UPSTREAM	2.0	0.0	HG941718.1:3294095-3294392(-)					
+flank	FP	not_nearest_gene	IS3411	upstream	1244656_0_300					locus_0175b898	IS1203_IS3_IS51	upstream	UPSTREAM	2.0	0.0	HG941718.1:4159292-4159592(-)					
+flank	TP		IS3411	downstream	1244936_967_1048		IS1203	-77.0		locus_0175b898	IS1203_IS3_IS51	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:3293132-3293213(-)					
+flank	TP		ISEc10	upstream	1244994_5664_5760		ISEc10	95.0		locus_5b5ec281	ISEc10_IS21_unknown	upstream	UPSTREAM	0.0	95.0	HG941718.1:3360335-3360431(+)					
+flank	TP		ISEc10	downstream	1244994_8825_9809		ISEc10	561.0		locus_5b5ec281	ISEc10_IS21_unknown	downstream	DOWNSTREAM	0.0	561.0	HG941718.1:3363496-3364480(+)					
+flank	TP		ISCfr4	upstream	1245002_70998_71316		ISCfr4	79.0		locus_40ecc9ae	ISCfr4_IS30_unknown	upstream	UPSTREAM	0.0	109.0	HG941718.1:1365203-1365521(+)					
+flank	FP	not_nearest_gene	ISCfr4	downstream	1245002_71590_72175					locus_40ecc9ae	ISCfr4_IS30_unknown	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:1365795-1366380(+)					
+flank	TP		ISEc24	upstream	1245002_79363_80539		ISEc24	51.0		locus_616e3216	ISEc24_IS3_IS51	upstream	UPSTREAM	0.0	51.0	HG941718.1:1373568-1374744(-)					
+flank	TP		ISEc24	downstream	1245002_77958_78045		ISEc24	37.0		locus_616e3216	ISEc24_IS3_IS51	downstream	DOWNSTREAM	0.0	37.0	HG941718.1:1372163-1372250(+)					
+flank	TP		IS4	upstream	1245002_124456_127132		IS4	40.0		locus_c2b8072a	IS4_IS4_IS4	upstream	UPSTREAM	0.0	40.0	HG941718.1:1418661-1421337(-)					
+flank	TP		IS4	downstream	1245002_123126_124332		IS4	-1061.0		locus_c2b8072a	IS4_IS4_IS4	downstream	OVERLAPPING_END	0.0	0.0	HG941718.1:1417331-1418537(-)					
+flank	TP		MITEEc1	upstream	1245022_14588_15752		MITEEc1_2	63.0		locus_0127f843	MITEEc1_IS630_unknown	upstream	UPSTREAM	0.0	63.0	HG941718.1:3237499-3238663(-)					
+flank	TP		MITEEc1	downstream	1245022_15965_17045		MITEEc1_2	28.0		locus_0127f843	MITEEc1_IS630_unknown	downstream	DOWNSTREAM	0.0	28.0	HG941718.1:3236206-3237286(-)					
+flank	TP		ISEc9	upstream	1245048_8485_9829		ISEc9	93.0		locus_3cbac74a	ISEc9_IS1380_unknown	upstream	UPSTREAM	0.0	93.0	HG941718.1:4935995-4937339(-)					
+flank	TP		ISEc9	downstream	1245048_11576_12557		ISEc9	146.0		locus_3cbac74a	ISEc9_IS1380_unknown	downstream	DOWNSTREAM	0.0	145.0	HG941718.1:4939086-4940067(-)					
+flank	TP		IS5	upstream	1245048_12558_12690		IS5	-67.0		locus_ac198e47	IS5_IS5_IS5	upstream	OVERLAPPING_START	0.0	0.0	HG941718.1:4940068-4940200(+)					
+flank	TP		IS5	downstream	1245048_10108_11371		IS5	59.0		locus_ac198e47	IS5_IS5_IS5	downstream	DOWNSTREAM	0.0	59.0	HG941718.1:4937618-4938881(+)					
+flank	TP		MITEEc1	upstream	1245056_117633_119895		MITEEc1_1	56.0		locus_cacffb01	MITEEc1_IS630_unknown	upstream	UPSTREAM	0.0	56.0	HG941718.1:815081-817343(+)					
+flank	TP		MITEEc1	downstream	1245056_120077_121511		MITEEc1_1	3.0		locus_cacffb01	MITEEc1_IS630_unknown	downstream	DOWNSTREAM	0.0	3.0	HG941718.1:813465-814899(+)					
+flank	TP		ISEc38	upstream	1245062_67873_68329		ISEc38	209.0		locus_fc906caf	ISEc38_ISL3_unknown	upstream	UPSTREAM	0.0	209.0	HG941718.1:2245997-2246453(-)					
+flank	TP		ISEc38	downstream	1245062_65792_65912		ISEc38	30.0		locus_fc906caf	ISEc38_ISL3_unknown	downstream	DOWNSTREAM	0.0	30.0	HG941718.1:2243916-2244036(+)					
+flank	TP		ISEc1	upstream	1245096_45535_45655		ISEc1	335.0		locus_cb498e32	ISEc1_ISAs1_unknown	upstream	UPSTREAM	0.0	335.0	HG941718.1:1647073-1647193(+)					
+flank	TP		ISEc1	downstream	1245096_47341_47911		ISEc1	60.0		locus_cb498e32	ISEc1_ISAs1_unknown	downstream	DOWNSTREAM	0.0	60.0	HG941718.1:1648879-1649449(-)					
+flank	FP	not_nearest_gene	IS3411	upstream	1245106_1200_2709					locus_b49422b9	IS629_IS3_IS51	upstream	UPSTREAM	0.0	81.0	HG941718.1:4156671-4158180(-)					
+flank	FP	not_nearest_gene	IS3411	downstream	1245106_3321_3399					locus_b49422b9	IS629_IS3_IS51	downstream	DOWNSTREAM	0.0	7.0	HG941718.1:4155981-4156059(+)					
+flank	FP	not_nearest_gene	IS1A	upstream	1171599_2_173					locus_1a198e2a	IS1R_IS1_unknown	upstream	UPSTREAM	1.0	0.0	HG941718.1:2385223-2385394(+)					
+flank	FP	not_nearest_gene	IS1A	downstream	1208153_0_267					locus_1a198e2a	IS1R_IS1_unknown	downstream	DOWNSTREAM	1.0	0.0	HG941719.1:67387-67654(+)					

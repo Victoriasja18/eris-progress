@@ -1,0 +1,9 @@
+genome	assembly_type	dimension	class	TP	FN	TP_calls	FP	overcall	undetected	precision	recall	f1	precision_inclusive	recall_inclusive
+EC958	simulated	side	upstream	36	9	30	13	2.0	3.0	0.732	0.857	0.789	0.698	0.8
+EC958	simulated	side	downstream	34	12	30	6	2.0	7.0	0.882	0.872	0.877	0.833	0.739
+EC958	simulated	side	both	70	21	60	19	4.0	10.0	0.8	0.864	0.831	0.759	0.769
+EC958	simulated	distance	overlapping	13	9	13	0			1.0	0.591	0.743		
+EC958	simulated	distance	near	33	4	33	8			0.805	0.892	0.846		
+EC958	simulated	distance	far_151-300	7	0	7	3			0.7	1.0	0.824		
+EC958	simulated	distance	far_301-500	1	0	1	1			0.5	1.0	0.667		
+EC958	simulated	distance	far_over_500	3	0	3	1			0.75	1.0	0.857		

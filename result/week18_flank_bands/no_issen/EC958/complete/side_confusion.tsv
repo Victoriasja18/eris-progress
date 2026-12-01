@@ -1,0 +1,4 @@
+truth	upstream	downstream	not_reported
+upstream	51	1	5
+downstream	1	44	11
+no_truth	17	29	0
