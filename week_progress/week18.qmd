@@ -192,3 +192,48 @@ both.loc[list(ASSEMBLY_NAMES.values()), ["Curated", "Assignment, old any_copy", 
 - **Gene calling causes much of the curated gap.** On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.699; 15 truth CDS were never called by pyfgs.
 - **On the GFAs, eris's own errors grow** (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (`undetected`: 6, 14, 21), genes reported under a differently named IS (17 FN `wrong_IS` on real) and a gene other than the nearest reported first (12 and 10 FP `not_nearest_gene`).
 - Downstream is weaker than upstream in most rows of both scores.
+
+## Why relations are missed or wrong
+
+Each FN (a relation eris did not find) and FP (a first flank that is wrong) gets one reason, checked in this order. FN `not_found` is split by its miss cause.
+
+| Score | Status | Reason | Meaning |
+|---|---|---|---|
+| Both | FN | `wrong_side` | eris reports the gene for this IS, but on the other side |
+| Both | FN | `wrong_IS` | eris reports the gene on the right side, but under another IS group |
+| Both | FN | `not_found` | not reported for this IS at all |
+| Assignment | FN | `undetected` | no eris locus covers this IS copy (IS-detection error, left out of headline recall) |
+| Curated | FP | `not_in_truth` | the gene is not a truth CDS of this IS on this side |
+| Both | FP | `unplaceable` | the eris gene does not align to the reference |
+| Both | FP | `wrong_side` | the gene is expected for this IS, but on the other side |
+| Both | FP | `wrong_IS` | the gene is expected for another IS group |
+| Assignment | FP | `overcall` | the locus's IS group has no copy in the BED (IS-detection error, left out of headline precision) |
+| Assignment | FP | `not_nearest_gene` | a real IS and a placed gene, but not the nearest eris gene on that side |
+
+Miss causes of `not_found`: `budget` (found by the hops-20 run), `not_reported` (the gene was called but eris does not report it as this flank), `not_called` (curated only: no called gene matches the truth CDS).
+
+```{python}
+def reasons(path, score, assembly):
+    """Counts of TP/FN/FP by reason, with FN not_found split by miss cause."""
+    r = pd.read_csv(path, sep="\t", keep_default_na=False)
+    if "kind" in r:  # the assignment score: relation rows carry TP/FN, first-flank rows carry FP
+        r = r[(r["kind"] == "relation") | (r["status"] == "FP")]
+    reason = r["reason"].where(r["reason"] != "", "—")
+    reason = reason.where(reason != "not_found", "not_found (" + r["miss_cause"] + ")")
+    return pd.DataFrame({"status": r["status"], "reason": reason}).value_counts().rename((score, assembly))
+
+
+reason_table = pd.concat(
+    [reasons(f"{BANDS_DIR}/after/EC958/{a}/relations.tsv", "Curated", name) for a, name in ASSEMBLY_NAMES.items()] +
+    [reasons(f"{BANDS_DIR}/neighbour/EC958/{a}/relations.tsv", "Assignment", name)
+     for a, name in ASSEMBLY_NAMES.items()], axis=1).fillna(0).astype(int)
+order = {"TP": 0, "FN": 1, "FP": 2}
+reason_table = reason_table.sort_index(key=lambda idx: idx.map(order) if idx.name == "status" else idx)
+reason_table.columns = pd.MultiIndex.from_tuples(reason_table.columns, names=["score", "assembly"])
+reason_table
+```
+
+- **Curated FNs are mostly `not_found`**, and on the GFAs mostly `not_reported`: pyfgs called the gene but eris reports a different one. On the complete FASTA the largest cause is `not_called` (15), a gene-calling miss.
+- **Curated FPs are mostly `not_in_truth`** (44, 35, 29): eris's first flank is a gene that is not a truth CDS of that IS on that side. The assignment score has no such reason, since its answer key is eris's own nearest gene.
+- **Assignment FNs on the GFAs are mostly `undetected`** (14 simulated, 21 real), then `wrong_IS` on the real-reads GFA (17): eris finds the gene on the right side but names the IS differently.
+- **Assignment FPs**: `not_nearest_gene` (3, 12, 10) is eris reporting a gene farther out first; the 4 `overcall`s are ISEc49 loci with no ISEc49 in the BED on every assembly.
