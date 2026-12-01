@@ -1,0 +1,6 @@
+expected	overlapping	near	far_151-300	far_301-500	far_over_500
+overlapping	13	8	1	0	0
+near	0	30	2	1	1
+far_151-300	0	0	7	0	0
+far_301-500	0	0	0	1	0
+far_over_500	0	0	0	0	5

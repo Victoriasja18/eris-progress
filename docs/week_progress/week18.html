@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Victoria Sjalim">
+<meta name="dcterms.date" content="2026-01-12">
+
+<title>Week 18 – Eris Progress</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-209258432f336cc574c0f847bd0a7210.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Eris Progress</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-weekly-updates" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Weekly Updates</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-weekly-updates">    
+        <li>
+    <a class="dropdown-item" href="../week_progress/week1.html">
+ <span class="dropdown-text">Week 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week2.html">
+ <span class="dropdown-text">Week 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week3.html">
+ <span class="dropdown-text">Week 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week4.html">
+ <span class="dropdown-text">Week 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week5.html">
+ <span class="dropdown-text">Week 5</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week6.html">
+ <span class="dropdown-text">Week 6</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week7.html">
+ <span class="dropdown-text">Week 7</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week9.html">
+ <span class="dropdown-text">Week 9</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week10.html">
+ <span class="dropdown-text">Week 10</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week11.html">
+ <span class="dropdown-text">Week 11</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week12.html">
+ <span class="dropdown-text">Week 12</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week13.html">
+ <span class="dropdown-text">Week 13</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week14.html">
+ <span class="dropdown-text">Week 14</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week15.html">
+ <span class="dropdown-text">Week 15</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week16.html">
+ <span class="dropdown-text">Week 16</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week17.html">
+ <span class="dropdown-text">Week 17</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/week18.html">
+ <span class="dropdown-text">Week 18</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-eris-meeting" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Eris Meeting</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-eris-meeting">    
+        <li>
+    <a class="dropdown-item" href="../week_progress/eris_meeting.html">
+ <span class="dropdown-text">28th July</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/eris_meeting2.html">
+ <span class="dropdown-text">25 Aug</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../week_progress/eris_meeting3.html">
+ <span class="dropdown-text">1 Oct</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../week_progress/validation_pipeline.html"> 
+<span class="menu-text">Validation Pipeline</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#collapse-mode-before-and-after-the-rebase" id="toc-collapse-mode-before-and-after-the-rebase" class="nav-link active" data-scroll-target="#collapse-mode-before-and-after-the-rebase">Collapse mode: before and after the rebase</a></li>
+  <li><a href="#precision-recall-for-the-flanks" id="toc-precision-recall-for-the-flanks" class="nav-link" data-scroll-target="#precision-recall-for-the-flanks">Precision &amp; recall for the flanks</a></li>
+  <li><a href="#distance-bands-far-split-into-151300-301500-and-over-500-bp" id="toc-distance-bands-far-split-into-151300-301500-and-over-500-bp" class="nav-link" data-scroll-target="#distance-bands-far-split-into-151300-301500-and-over-500-bp">Distance bands: far split into 151–300, 301–500 and over 500 bp</a></li>
+  <li><a href="#precision-recall-for-the-flanks-side" id="toc-precision-recall-for-the-flanks-side" class="nav-link" data-scroll-target="#precision-recall-for-the-flanks-side">Precision &amp; recall for the flanks (side)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Week 18</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Victoria Sjalim </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">January 12, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="collapse-mode-before-and-after-the-rebase" class="level1">
+<h1>Collapse mode: before and after the rebase</h1>
+<!--
+Before = Week 14 runs (Oct 27): result/dimas_gfa and result/realfastq
+After = eris rebased on Dimas's main, same settings:
+uv run eris -i ../data/contigs_shovill_simulated.gfa -d ../data/IS_n.mmi --mode collapse --merge-synonyms --min-identity 0.75 -o ../progress/result/week18_sim_collapse
+uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode collapse --merge-synonyms --min-identity 0.75 -o ../progress/result/week18_real_collapse
+-->
+<p>Before (the Week 14 runs) and After (eris rebased on Dimas’s <code>main</code>) both run collapse mode with <code>--merge-synonyms</code> and min identity 0.75 on the simulated and real-reads GFAs, so the only difference is the code. Truth is the chromosome-only BED for the simulated GFA (it has no plasmid) and the complete BED for the real-reads GFA, both without ISSen10 and ISSen1. A locus counts its <code>copy_number</code>.</p>
+<div id="cef31056" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matrix <span class="im">as</span> mt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>RESULT <span class="op">=</span> <span class="st">"../result"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ASSEMBLIES <span class="op">=</span> {<span class="st">"simulated"</span>: <span class="st">"Simulated GFA"</span>, <span class="st">"real"</span>: <span class="st">"Real-reads GFA"</span>}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>TRUTH <span class="op">=</span> {a: mt.read_truth(bed, exclude<span class="op">=</span>[<span class="st">"ISSen10"</span>, <span class="st">"ISSen1"</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> a, bed <span class="kw">in</span> {<span class="st">"simulated"</span>: mt.GT_CHROMOSOME, <span class="st">"real"</span>: mt.GT_COMPLETE}.items()}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>RUNS <span class="op">=</span> {(<span class="st">"simulated"</span>, <span class="st">"Before"</span>): <span class="ss">f"</span><span class="sc">{</span>RESULT<span class="sc">}</span><span class="ss">/dimas_gfa/dimas_gfa_report.tsv"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"simulated"</span>, <span class="st">"After"</span>): <span class="ss">f"</span><span class="sc">{</span>RESULT<span class="sc">}</span><span class="ss">/week18_sim_collapse/week18_sim_collapse_report.tsv"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"real"</span>, <span class="st">"Before"</span>): <span class="ss">f"</span><span class="sc">{</span>RESULT<span class="sc">}</span><span class="ss">/realfastq/realfastq_report.tsv"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"real"</span>, <span class="st">"After"</span>): <span class="ss">f"</span><span class="sc">{</span>RESULT<span class="sc">}</span><span class="ss">/week18_real_collapse/week18_real_collapse_report.tsv"</span>}</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_loci(report):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One row per IS name with its copies, the sum of its loci's copy_number (the report has no coordinates now)."""</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    loci <span class="op">=</span> pd.read_csv(report, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>).drop_duplicates(<span class="st">"locus_id"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    loci[<span class="st">"copies"</span>] <span class="op">=</span> loci[<span class="st">"copy_number"</span>].fillna(<span class="dv">1</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    loci <span class="op">=</span> loci.assign(target<span class="op">=</span>loci[<span class="st">"target"</span>].<span class="bu">str</span>.split(<span class="st">","</span>)).explode(<span class="st">"target"</span>)  <span class="co"># a locus can hold several IS</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    loci[<span class="st">"name"</span>] <span class="op">=</span> loci[<span class="st">"target"</span>].<span class="bu">map</span>(mt.is_name)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    by_name <span class="op">=</span> loci.groupby(<span class="st">"name"</span>)[<span class="st">"copies"</span>].<span class="bu">sum</span>().reset_index()</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    by_name[<span class="st">"group"</span>] <span class="op">=</span> by_name[<span class="st">"name"</span>].<span class="bu">map</span>(mt.is_group)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> by_name</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {(a, run, count): mt.precision_recall_gfa(TRUTH[a], read_loci(path), count_copies<span class="op">=</span>count <span class="op">==</span> <span class="st">"Counted Copies"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>           <span class="cf">for</span> (a, run), path <span class="kw">in</span> RUNS.items() <span class="cf">for</span> count <span class="kw">in</span> [<span class="st">"Counted Copies"</span>, <span class="st">"Only by name"</span>]}</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame({key: s <span class="cf">for</span> key, (s, _) <span class="kw">in</span> results.items()}).T.drop(columns<span class="op">=</span><span class="st">"Copies"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> summary.rename(index<span class="op">=</span>ASSEMBLIES, level<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>summary.index.names <span class="op">=</span> [<span class="st">"assembly"</span>, <span class="st">"run"</span>, <span class="st">"copies"</span>]</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">TP</th>
+<th data-quarto-table-cell-role="th">FP</th>
+<th data-quarto-table-cell-role="th">FN</th>
+<th data-quarto-table-cell-role="th">precision</th>
+<th data-quarto-table-cell-role="th">recall</th>
+<th data-quarto-table-cell-role="th">f1</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">assembly</th>
+<th data-quarto-table-cell-role="th">run</th>
+<th data-quarto-table-cell-role="th">copies</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">Counted Copies</th>
+<td>47</td>
+<td>4</td>
+<td>0</td>
+<td>0.922</td>
+<td>1.0</td>
+<td>0.959</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Only by name</th>
+<td>31</td>
+<td>1</td>
+<td>0</td>
+<td>0.969</td>
+<td>1.0</td>
+<td>0.984</td>
+</tr>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">Counted Copies</th>
+<td>47</td>
+<td>4</td>
+<td>0</td>
+<td>0.922</td>
+<td>1.0</td>
+<td>0.959</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Only by name</th>
+<td>31</td>
+<td>1</td>
+<td>0</td>
+<td>0.969</td>
+<td>1.0</td>
+<td>0.984</td>
+</tr>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">Counted Copies</th>
+<td>57</td>
+<td>13</td>
+<td>2</td>
+<td>0.814</td>
+<td>0.966</td>
+<td>0.884</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Only by name</th>
+<td>33</td>
+<td>1</td>
+<td>0</td>
+<td>0.971</td>
+<td>1.0</td>
+<td>0.985</td>
+</tr>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">Counted Copies</th>
+<td>59</td>
+<td>7</td>
+<td>0</td>
+<td>0.894</td>
+<td>1.0</td>
+<td>0.944</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Only by name</th>
+<td>33</td>
+<td>1</td>
+<td>0</td>
+<td>0.971</td>
+<td>1.0</td>
+<td>0.985</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>IS groups where Before or After differs from the truth (copies counted):</p>
+<div id="b5e91bf0" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> copies(a):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Truth and eris copies per IS group, Before against After."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    runs <span class="op">=</span> {run: results[(a, run, <span class="st">"Counted Copies"</span>)][<span class="dv">1</span>].set_index(<span class="st">"IS"</span>) <span class="cf">for</span> run <span class="kw">in</span> [<span class="st">"Before"</span>, <span class="st">"After"</span>]}</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    both <span class="op">=</span> pd.concat({<span class="st">"truth"</span>: runs[<span class="st">"After"</span>][<span class="st">"truth"</span>].combine_first(runs[<span class="st">"Before"</span>][<span class="st">"truth"</span>]),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                      <span class="op">**</span>{run: d[<span class="st">"eris"</span>] <span class="cf">for</span> run, d <span class="kw">in</span> runs.items()}}, axis<span class="op">=</span><span class="dv">1</span>).fillna(<span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The IS names in each group, from the truth and both runs, as in Week 14</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> pd.concat([d[<span class="st">"names"</span>].<span class="bu">str</span>.split(<span class="st">","</span>) <span class="cf">for</span> d <span class="kw">in</span> runs.values()]).groupby(level<span class="op">=</span><span class="dv">0</span>).<span class="bu">sum</span>()</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    both[<span class="st">"names"</span>] <span class="op">=</span> names.<span class="bu">map</span>(<span class="kw">lambda</span> n: <span class="st">","</span>.join(<span class="bu">sorted</span>(<span class="bu">set</span>(n))))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> both[(both[<span class="st">"Before"</span>] <span class="op">!=</span> both[<span class="st">"truth"</span>]) <span class="op">|</span> (both[<span class="st">"After"</span>] <span class="op">!=</span> both[<span class="st">"truth"</span>])]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>pd.concat({ASSEMBLIES[a]: copies(a) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLIES}, names<span class="op">=</span>[<span class="st">"assembly"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">truth</th>
+<th data-quarto-table-cell-role="th">Before</th>
+<th data-quarto-table-cell-role="th">After</th>
+<th data-quarto-table-cell-role="th">names</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">assembly</th>
+<th data-quarto-table-cell-role="th">IS</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th data-quarto-table-cell-role="th">IS629</th>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>IS1203,IS3411,IS629</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc49</th>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>ISEc49</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ISEc8</th>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>ISEc8</td>
+</tr>
+<tr class="even">
+<th rowspan="10" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th data-quarto-table-cell-role="th">IS1397</th>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>IS1397</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS15</th>
+<td>8</td>
+<td>14</td>
+<td>9</td>
+<td>IS15DI,IS15DII,IS26</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS1A</th>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>IS1A,IS1B,IS1G,IS1R</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS200</th>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>IS200C</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS6100</th>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>IS6100</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS629</th>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>IS1203,IS629</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc12</th>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>ISEc12</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ISEc49</th>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>ISEc49</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc8</th>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>ISEc8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ISEc9</th>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>ISEc9,ISEcp1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>What the reports hold:</p>
+<div id="806096fe" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> report_counts(report):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Loci, report rows, and report rows by context."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> pd.read_csv(report, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.concat([pd.Series({<span class="st">"loci"</span>: rows[<span class="st">"locus_id"</span>].nunique(), <span class="st">"report rows"</span>: <span class="bu">len</span>(rows)}),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                      rows[<span class="st">"context"</span>].value_counts()])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>CONTEXTS <span class="op">=</span> [<span class="st">"INSIDE"</span>, <span class="st">"UPSTREAM"</span>, <span class="st">"DOWNSTREAM"</span>, <span class="st">"OVERLAPPING_START"</span>, <span class="st">"OVERLAPPING_END"</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> pd.DataFrame({key: report_counts(path) <span class="cf">for</span> key, path <span class="kw">in</span> RUNS.items()}).reindex(</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"loci"</span>, <span class="st">"report rows"</span>, <span class="op">*</span>CONTEXTS]).fillna(<span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> counts.rename(columns<span class="op">=</span>ASSEMBLIES, level<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>counts.columns.names <span class="op">=</span> [<span class="st">"assembly"</span>, <span class="st">"run"</span>]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>counts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">assembly</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">Simulated GFA</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">Real-reads GFA</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">run</th>
+<th data-quarto-table-cell-role="th">Before</th>
+<th data-quarto-table-cell-role="th">After</th>
+<th data-quarto-table-cell-role="th">Before</th>
+<th data-quarto-table-cell-role="th">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">loci</th>
+<td>35</td>
+<td>35</td>
+<td>36</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">report rows</th>
+<td>331</td>
+<td>428</td>
+<td>395</td>
+<td>565</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">INSIDE</th>
+<td>91</td>
+<td>87</td>
+<td>119</td>
+<td>110</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">UPSTREAM</th>
+<td>112</td>
+<td>136</td>
+<td>128</td>
+<td>176</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">DOWNSTREAM</th>
+<td>105</td>
+<td>136</td>
+<td>120</td>
+<td>182</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">OVERLAPPING_START</th>
+<td>10</td>
+<td>38</td>
+<td>10</td>
+<td>46</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">OVERLAPPING_END</th>
+<td>13</td>
+<td>31</td>
+<td>18</td>
+<td>51</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Simulated GFA</strong>: no change. Before and After both score 0.922 / 1.000 with copies counted (47 TP, 4 FP), with the same errors: 2 ISEc49 loci with no ISEc49 in the BED, an extra ISEc8 and an extra IS629.</li>
+<li><strong>Real-reads GFA</strong>: precision 0.814 → 0.894 and recall 0.966 → 1.000 (F1 0.884 → 0.944); FP 13 → 7 and FN 2 → 0.
+<ul>
+<li>Fixed: IS26 (<code>IS15</code> group) 14 → 9 copies against 8, IS1A 6 → 5, IS6100 2 → 1 (overcounts), and IS1397 1 → 2 and ISEc12 3 → 4 (undercounts), all now right except IS26, still one over.</li>
+<li>New: IS200 2 → 3, one over.</li>
+<li>Unchanged: ISEc49 (2), ISEc8, ISEc9 and IS629 are each overcounted both before and after.</li>
+</ul></li>
+<li>By name, both runs find every IS group (recall 1.000), with one false group, ISEc49.</li>
+<li>The loci are about the same (35 and 36, before and after), but the code now reports more flanks: overlapping flanks across a contig link (Dimas’s #64) and a flank walk along every branch of a collapsed repeat. Those changes show up in the IS–CDS relation score, not in these counts.</li>
+</ul>
+</section>
+<section id="precision-recall-for-the-flanks" class="level1">
+<h1>Precision &amp; recall for the flanks</h1>
+</section>
+<section id="distance-bands-far-split-into-151300-301500-and-over-500-bp" class="level1">
+<h1>Distance bands: far split into 151–300, 301–500 and over 500 bp</h1>
+<!--
+eris-validation 238307f splits the far band. Before = scores from 8e0700e (Nov 13/18); After = the same eris outputs re-scored.
+Curated score: snakemake --forcerun score -c4 (eris itself not re-run).
+Assignment score: erisval assign, any_copy and own_copy, with the eris d3ce456 (feat/loci-fasta-location) h3 run so
+`undetected` is computed. That run's flanks and genes are identical to the pipeline's h3 run (only locus IDs differ);
+its files are in result/week18_flank_bands/eris_d3ce456.
+Truth BED for the assignment score: complete BED for complete and real, chromosome-only BED for simulated.
+-->
+<p>Only the distance bands changed; the eris runs are the same, so every side score and every FN/FP reason is unchanged. The old <code>far</code> band (&gt; 150 bp) is now <code>far_151-300</code>, <code>far_301-500</code> and <code>far_over_500</code>.</p>
+<div id="9e5c6028" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>BANDS_DIR <span class="op">=</span> <span class="st">"../result/week18_flank_bands"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ASSEMBLY_NAMES <span class="op">=</span> {<span class="st">"complete"</span>: <span class="st">"Complete FASTA"</span>, <span class="st">"simulated"</span>: <span class="st">"Simulated GFA"</span>, <span class="st">"real"</span>: <span class="st">"Real-reads GFA"</span>}</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>SCORES <span class="op">=</span> {<span class="st">"Curated"</span>: <span class="st">"</span><span class="sc">{run}</span><span class="st">/EC958/</span><span class="sc">{a}</span><span class="st">/metrics.tsv"</span>, <span class="st">"Assignment (any_copy)"</span>: <span class="st">"</span><span class="sc">{run}</span><span class="st">/EC958/</span><span class="sc">{a}</span><span class="st">/assignment/any_copy/metrics.tsv"</span>}</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> distance_rows(score, run):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Per assembly, the distance rows of one score's metrics.tsv."""</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    tables <span class="op">=</span> []</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items():</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/"</span> <span class="op">+</span> SCORES[score].<span class="bu">format</span>(run<span class="op">=</span>run, a<span class="op">=</span>a), sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> m[m[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="st">"distance"</span>][[<span class="st">"class"</span>, <span class="st">"TP"</span>, <span class="st">"FN"</span>, <span class="st">"FP"</span>, <span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"f1"</span>]]</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        tables.append(m.assign(assembly<span class="op">=</span>name, run<span class="op">=</span>run.capitalize()))</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.concat(tables)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>bands <span class="op">=</span> pd.concat({score: pd.concat([distance_rows(score, run) <span class="cf">for</span> run <span class="kw">in</span> [<span class="st">"before"</span>, <span class="st">"after"</span>]])</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                   <span class="cf">for</span> score <span class="kw">in</span> SCORES}, names<span class="op">=</span>[<span class="st">"score"</span>]).reset_index(level<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>bands.set_index([<span class="st">"score"</span>, <span class="st">"assembly"</span>, <span class="st">"run"</span>, <span class="st">"class"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">TP</th>
+<th data-quarto-table-cell-role="th">FN</th>
+<th data-quarto-table-cell-role="th">FP</th>
+<th data-quarto-table-cell-role="th">precision</th>
+<th data-quarto-table-cell-role="th">recall</th>
+<th data-quarto-table-cell-role="th">f1</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">score</th>
+<th data-quarto-table-cell-role="th">assembly</th>
+<th data-quarto-table-cell-role="th">run</th>
+<th data-quarto-table-cell-role="th">class</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="24" data-quarto-table-cell-role="th" data-valign="top">Curated</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>9</td>
+<td>6</td>
+<td>18</td>
+<td>0.333</td>
+<td>0.600</td>
+<td>0.429</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">near</th>
+<td>34</td>
+<td>21</td>
+<td>7</td>
+<td>0.829</td>
+<td>0.618</td>
+<td>0.708</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far</th>
+<td>24</td>
+<td>1</td>
+<td>3</td>
+<td>0.889</td>
+<td>0.960</td>
+<td>0.923</td>
+</tr>
+<tr class="even">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>0</td>
+<td>10</td>
+<td>5</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">near</th>
+<td>23</td>
+<td>10</td>
+<td>10</td>
+<td>0.697</td>
+<td>0.697</td>
+<td>0.697</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far</th>
+<td>16</td>
+<td>1</td>
+<td>6</td>
+<td>0.727</td>
+<td>0.941</td>
+<td>0.821</td>
+</tr>
+<tr class="odd">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>1</td>
+<td>10</td>
+<td>9</td>
+<td>0.100</td>
+<td>0.091</td>
+<td>0.095</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">near</th>
+<td>23</td>
+<td>12</td>
+<td>9</td>
+<td>0.719</td>
+<td>0.657</td>
+<td>0.687</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far</th>
+<td>13</td>
+<td>1</td>
+<td>5</td>
+<td>0.722</td>
+<td>0.929</td>
+<td>0.813</td>
+</tr>
+<tr class="even">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>9</td>
+<td>6</td>
+<td>18</td>
+<td>0.333</td>
+<td>0.600</td>
+<td>0.429</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">near</th>
+<td>34</td>
+<td>21</td>
+<td>7</td>
+<td>0.829</td>
+<td>0.618</td>
+<td>0.708</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_151-300</th>
+<td>16</td>
+<td>2</td>
+<td>2</td>
+<td>0.889</td>
+<td>0.889</td>
+<td>0.889</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_301-500</th>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0.333</td>
+<td>1.000</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_over_500</th>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>0</td>
+<td>10</td>
+<td>5</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">near</th>
+<td>23</td>
+<td>10</td>
+<td>10</td>
+<td>0.697</td>
+<td>0.697</td>
+<td>0.697</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_151-300</th>
+<td>9</td>
+<td>2</td>
+<td>4</td>
+<td>0.692</td>
+<td>0.818</td>
+<td>0.750</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_301-500</th>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>0.250</td>
+<td>1.000</td>
+<td>0.400</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_over_500</th>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>1</td>
+<td>10</td>
+<td>9</td>
+<td>0.100</td>
+<td>0.091</td>
+<td>0.095</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">near</th>
+<td>23</td>
+<td>12</td>
+<td>9</td>
+<td>0.719</td>
+<td>0.657</td>
+<td>0.687</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_151-300</th>
+<td>6</td>
+<td>3</td>
+<td>5</td>
+<td>0.545</td>
+<td>0.667</td>
+<td>0.600</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_301-500</th>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0.333</td>
+<td>1.000</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_over_500</th>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<th rowspan="24" data-quarto-table-cell-role="th" data-valign="top">Assignment (any_copy)</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>36</td>
+<td>1</td>
+<td>2</td>
+<td>0.947</td>
+<td>0.973</td>
+<td>0.960</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">near</th>
+<td>46</td>
+<td>3</td>
+<td>2</td>
+<td>0.958</td>
+<td>0.939</td>
+<td>0.948</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far</th>
+<td>27</td>
+<td>1</td>
+<td>1</td>
+<td>0.964</td>
+<td>0.964</td>
+<td>0.964</td>
+</tr>
+<tr class="even">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>13</td>
+<td>9</td>
+<td>0</td>
+<td>1.000</td>
+<td>0.591</td>
+<td>0.743</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">near</th>
+<td>30</td>
+<td>4</td>
+<td>8</td>
+<td>0.789</td>
+<td>0.882</td>
+<td>0.833</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far</th>
+<td>13</td>
+<td>0</td>
+<td>5</td>
+<td>0.722</td>
+<td>1.000</td>
+<td>0.839</td>
+</tr>
+<tr class="odd">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Before</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>19</td>
+<td>13</td>
+<td>0</td>
+<td>1.000</td>
+<td>0.594</td>
+<td>0.745</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">near</th>
+<td>24</td>
+<td>3</td>
+<td>10</td>
+<td>0.706</td>
+<td>0.889</td>
+<td>0.787</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far</th>
+<td>12</td>
+<td>0</td>
+<td>6</td>
+<td>0.667</td>
+<td>1.000</td>
+<td>0.800</td>
+</tr>
+<tr class="even">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>36</td>
+<td>1</td>
+<td>2</td>
+<td>0.947</td>
+<td>0.973</td>
+<td>0.960</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">near</th>
+<td>46</td>
+<td>3</td>
+<td>2</td>
+<td>0.958</td>
+<td>0.939</td>
+<td>0.948</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_151-300</th>
+<td>14</td>
+<td>1</td>
+<td>2</td>
+<td>0.875</td>
+<td>0.933</td>
+<td>0.903</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_301-500</th>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>1.000</td>
+<td>0.800</td>
+<td>0.889</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_over_500</th>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>13</td>
+<td>9</td>
+<td>0</td>
+<td>1.000</td>
+<td>0.591</td>
+<td>0.743</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">near</th>
+<td>30</td>
+<td>4</td>
+<td>8</td>
+<td>0.789</td>
+<td>0.882</td>
+<td>0.833</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_151-300</th>
+<td>7</td>
+<td>0</td>
+<td>3</td>
+<td>0.700</td>
+<td>1.000</td>
+<td>0.824</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_301-500</th>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0.500</td>
+<td>1.000</td>
+<td>0.667</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_over_500</th>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>0.833</td>
+<td>1.000</td>
+<td>0.909</td>
+</tr>
+<tr class="even">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">After</th>
+<th data-quarto-table-cell-role="th">overlapping</th>
+<td>19</td>
+<td>13</td>
+<td>0</td>
+<td>1.000</td>
+<td>0.594</td>
+<td>0.745</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">near</th>
+<td>24</td>
+<td>3</td>
+<td>10</td>
+<td>0.706</td>
+<td>0.889</td>
+<td>0.787</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_151-300</th>
+<td>8</td>
+<td>1</td>
+<td>6</td>
+<td>0.571</td>
+<td>0.889</td>
+<td>0.696</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">far_301-500</th>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0.000</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">far_over_500</th>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Band agreement (share of found relations whose eris band equals the truth band):</p>
+<div id="a4c1b071" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> agreement(score, run, a):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score <span class="op">==</span> <span class="st">"Curated"</span>:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        d <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>run<span class="sc">}</span><span class="ss">/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/details.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> d.loc[(d[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="st">"distance"</span>) <span class="op">&amp;</span> (d[<span class="st">"metric"</span>] <span class="op">==</span> <span class="st">"agreement"</span>), <span class="st">"value"</span>].item()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>run<span class="sc">}</span><span class="ss">/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/assignment/any_copy/details.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> d.loc[d[<span class="st">"metric"</span>] <span class="op">==</span> <span class="st">"distance_agreement"</span>, <span class="st">"value"</span>].item()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({(score, run.capitalize()): {name: agreement(score, run, a) <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()}</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>              <span class="cf">for</span> score <span class="kw">in</span> SCORES <span class="cf">for</span> run <span class="kw">in</span> [<span class="st">"before"</span>, <span class="st">"after"</span>]}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">Curated</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">Assignment (any_copy)</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Before</th>
+<th data-quarto-table-cell-role="th">After</th>
+<th data-quarto-table-cell-role="th">Before</th>
+<th data-quarto-table-cell-role="th">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Complete FASTA</th>
+<td>0.705</td>
+<td>0.695</td>
+<td>0.956</td>
+<td>0.947</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Simulated GFA</th>
+<td>0.650</td>
+<td>0.633</td>
+<td>0.812</td>
+<td>0.812</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Real-reads GFA</th>
+<td>0.617</td>
+<td>0.583</td>
+<td>0.775</td>
+<td>0.761</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Agreement drops a little everywhere</strong>, because a gene that eris puts 200 bp away and the truth puts 350 bp away used to agree (both far) and now does not. Curated: complete 0.705 → 0.695, simulated 0.650 → 0.633, real 0.617 → 0.583. Assignment (any_copy): complete 0.956 → 0.947, real 0.775 → 0.761, simulated unchanged at 0.812.</li>
+<li><strong>Over 500 bp is always right.</strong> Every relation with a truth or expected distance over 500 bp is also over 500 bp in eris (F1 1.000 in the curated score on all three assemblies), so the long distances are not where the errors are.</li>
+<li><strong>The errors are at the short end.</strong> <code>far_301-500</code> holds very few relations (1 in the curated score per assembly) but picks up FPs: relations that are truly near or 151–300 bp but that eris places 301–500 bp away (curated: 2 on complete, 3 on simulated, 2 on real). <code>far_151-300</code> keeps most of the old far errors, worst on the real-reads GFA (curated F1 0.600).</li>
+<li>The overlapping and near rows are unchanged; the curated score’s weakest band is still overlapping (F1 0.429, 0.000 and 0.095).</li>
+</ul>
+</section>
+<section id="precision-recall-for-the-flanks-side" class="level1">
+<h1>Precision &amp; recall for the flanks (side)</h1>
+<!--
+Curated score: result/week18_flank_bands/after (unchanged by the band split).
+Assignment score, old any_copy: result/week18_flank_bands/after/.../assignment/any_copy.
+Assignment score, new rule (eris-validation, 2026-12-02): result/week18_flank_bands/neighbour, from
+erisval assign on the eris d3ce456 h3 run; own_copy is dropped and --edge-rule removed.
+-->
+<p>The <strong>curated score</strong> asks “are these the right genes?” (eris against the curated RefSeq relations, so gene-calling errors count). The <strong>assignment score</strong> asks “did eris attach its own genes to the right side of the right IS?” (the answer key is the nearest gene eris itself called, so gene-calling errors cannot count).</p>
+<p>Genes inside any IS copy are skipped, so the expected gene is the first one beyond a neighbouring IS; but when a neighbouring IS lies at least as near, the gene inside that neighbour (its transposase) is also accepted, scored at its own distance. Headline precision and recall leave out the IS-detection errors (<code>overcall</code>, <code>undetected</code>).</p>
+<div id="ee8a782b" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> side_rows(path, a, score):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pd.read_csv(path, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> m[m[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="st">"side"</span>][[<span class="st">"class"</span>, <span class="st">"TP"</span>, <span class="st">"FN"</span>, <span class="st">"FP"</span>, <span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"f1"</span>]]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m.assign(score<span class="op">=</span>score, assembly<span class="op">=</span>ASSEMBLY_NAMES[a])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>side <span class="op">=</span> pd.concat(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/after/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/metrics.tsv"</span>, a, <span class="st">"Curated"</span>) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES] <span class="op">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/after/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/assignment/any_copy/metrics.tsv"</span>, a, <span class="st">"Assignment, old any_copy"</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES] <span class="op">+</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    [side_rows(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/neighbour/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/metrics.tsv"</span>, a, <span class="st">"Assignment, neighbour accepted"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES])</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>side.set_index([<span class="st">"score"</span>, <span class="st">"assembly"</span>, <span class="st">"class"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">TP</th>
+<th data-quarto-table-cell-role="th">FN</th>
+<th data-quarto-table-cell-role="th">FP</th>
+<th data-quarto-table-cell-role="th">precision</th>
+<th data-quarto-table-cell-role="th">recall</th>
+<th data-quarto-table-cell-role="th">f1</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">score</th>
+<th data-quarto-table-cell-role="th">assembly</th>
+<th data-quarto-table-cell-role="th">class</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="9" data-quarto-table-cell-role="th" data-valign="top">Curated</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>51</td>
+<td>8</td>
+<td>18</td>
+<td>0.710</td>
+<td>0.864</td>
+<td>0.779</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>44</td>
+<td>14</td>
+<td>30</td>
+<td>0.516</td>
+<td>0.759</td>
+<td>0.614</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">both</th>
+<td>95</td>
+<td>22</td>
+<td>48</td>
+<td>0.613</td>
+<td>0.812</td>
+<td>0.699</td>
+</tr>
+<tr class="even">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>32</td>
+<td>15</td>
+<td>21</td>
+<td>0.512</td>
+<td>0.681</td>
+<td>0.584</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>28</td>
+<td>19</td>
+<td>20</td>
+<td>0.444</td>
+<td>0.596</td>
+<td>0.509</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">both</th>
+<td>60</td>
+<td>34</td>
+<td>41</td>
+<td>0.481</td>
+<td>0.638</td>
+<td>0.549</td>
+</tr>
+<tr class="odd">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>35</td>
+<td>24</td>
+<td>22</td>
+<td>0.522</td>
+<td>0.593</td>
+<td>0.555</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>25</td>
+<td>33</td>
+<td>20</td>
+<td>0.459</td>
+<td>0.431</td>
+<td>0.445</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">both</th>
+<td>60</td>
+<td>57</td>
+<td>42</td>
+<td>0.494</td>
+<td>0.513</td>
+<td>0.503</td>
+</tr>
+<tr class="even">
+<th rowspan="9" data-quarto-table-cell-role="th" data-valign="top">Assignment, old any_copy</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>57</td>
+<td>4</td>
+<td>6</td>
+<td>0.933</td>
+<td>0.983</td>
+<td>0.957</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>57</td>
+<td>4</td>
+<td>10</td>
+<td>0.867</td>
+<td>0.983</td>
+<td>0.921</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">both</th>
+<td>114</td>
+<td>8</td>
+<td>16</td>
+<td>0.900</td>
+<td>0.983</td>
+<td>0.940</td>
+</tr>
+<tr class="odd">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>36</td>
+<td>11</td>
+<td>13</td>
+<td>0.732</td>
+<td>0.857</td>
+<td>0.789</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>33</td>
+<td>15</td>
+<td>8</td>
+<td>0.824</td>
+<td>0.846</td>
+<td>0.835</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">both</th>
+<td>69</td>
+<td>26</td>
+<td>21</td>
+<td>0.773</td>
+<td>0.852</td>
+<td>0.811</td>
+</tr>
+<tr class="even">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>41</td>
+<td>20</td>
+<td>10</td>
+<td>0.818</td>
+<td>0.774</td>
+<td>0.795</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>30</td>
+<td>26</td>
+<td>10</td>
+<td>0.771</td>
+<td>0.698</td>
+<td>0.733</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">both</th>
+<td>71</td>
+<td>46</td>
+<td>20</td>
+<td>0.797</td>
+<td>0.740</td>
+<td>0.767</td>
+</tr>
+<tr class="odd">
+<th rowspan="9" data-quarto-table-cell-role="th" data-valign="top">Assignment, neighbour accepted</th>
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Complete FASTA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>57</td>
+<td>4</td>
+<td>5</td>
+<td>0.950</td>
+<td>0.983</td>
+<td>0.966</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>57</td>
+<td>4</td>
+<td>6</td>
+<td>0.933</td>
+<td>0.983</td>
+<td>0.957</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">both</th>
+<td>114</td>
+<td>8</td>
+<td>11</td>
+<td>0.942</td>
+<td>0.983</td>
+<td>0.962</td>
+</tr>
+<tr class="even">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>36</td>
+<td>11</td>
+<td>13</td>
+<td>0.732</td>
+<td>0.857</td>
+<td>0.789</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>34</td>
+<td>14</td>
+<td>6</td>
+<td>0.882</td>
+<td>0.872</td>
+<td>0.877</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">both</th>
+<td>70</td>
+<td>25</td>
+<td>19</td>
+<td>0.800</td>
+<td>0.864</td>
+<td>0.831</td>
+</tr>
+<tr class="odd">
+<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th data-quarto-table-cell-role="th">upstream</th>
+<td>41</td>
+<td>20</td>
+<td>10</td>
+<td>0.818</td>
+<td>0.774</td>
+<td>0.795</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">downstream</th>
+<td>31</td>
+<td>25</td>
+<td>9</td>
+<td>0.800</td>
+<td>0.721</td>
+<td>0.758</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">both</th>
+<td>72</td>
+<td>45</td>
+<td>19</td>
+<td>0.810</td>
+<td>0.750</td>
+<td>0.779</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Both sides, F1:</p>
+<div id="fcd36d72" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>both <span class="op">=</span> side[side[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"both"</span>].pivot(index<span class="op">=</span><span class="st">"assembly"</span>, columns<span class="op">=</span><span class="st">"score"</span>, values<span class="op">=</span><span class="st">"f1"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>both.loc[<span class="bu">list</span>(ASSEMBLY_NAMES.values()), [<span class="st">"Curated"</span>, <span class="st">"Assignment, old any_copy"</span>, <span class="st">"Assignment, neighbour accepted"</span>]].<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">score</th>
+<th data-quarto-table-cell-role="th">Curated</th>
+<th data-quarto-table-cell-role="th">Assignment, old any_copy</th>
+<th data-quarto-table-cell-role="th">Assignment, neighbour accepted</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">assembly</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Complete FASTA</th>
+<td>0.699</td>
+<td>0.940</td>
+<td>0.962</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Simulated GFA</th>
+<td>0.549</td>
+<td>0.811</td>
+<td>0.831</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Real-reads GFA</th>
+<td>0.503</td>
+<td>0.767</td>
+<td>0.779</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Accepting the neighbour’s gene</strong> turns the old <code>any_copy</code> FPs where eris reported a neighbouring IS’s transposase into TPs: precision 0.900 → 0.942 on the complete FASTA, 0.773 → 0.800 simulated and 0.797 → 0.810 real. Relations found through the neighbour: 5, 3 and 1. On the complete FASTA these are the tandem IS30/IS600 and ISEc9/IS5 pairs and one IS26 on the plasmid. The numbers equal the old <code>own_copy</code> exactly.</li>
+<li><strong>Gene calling causes much of the curated gap.</strong> On the complete FASTA the assignment F1 is 0.962 but the curated F1 only 0.699; 15 truth CDS were never called by pyfgs.</li>
+<li><strong>On the GFAs, eris’s own errors grow</strong> (assignment F1 0.831 simulated, 0.779 real): IS copies no locus covers (<code>undetected</code>: 6, 14, 21), genes reported under a differently named IS (17 FN <code>wrong_IS</code> on real) and a gene other than the nearest reported first (12 and 10 FP <code>not_nearest_gene</code>).</li>
+<li>Downstream is weaker than upstream in most rows of both scores.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

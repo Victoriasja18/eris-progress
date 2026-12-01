@@ -1,0 +1,5 @@
+                 P     R    F1
+upstream      0.52  0.59  0.56
+downstream    0.46  0.43  0.44
+both          0.49  0.51  0.50
+distance band agreement 0.62, pooled recall 0.52

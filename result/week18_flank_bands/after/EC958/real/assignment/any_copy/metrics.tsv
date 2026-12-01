@@ -1,0 +1,9 @@
+genome	assembly_type	edge_rule	dimension	class	TP	FN	TP_calls	FP	overcall	undetected	precision	recall	f1	precision_inclusive	recall_inclusive
+EC958	real	any_copy	side	upstream	41	20	36	10	2.0	8.0	0.818	0.774	0.795	0.783	0.672
+EC958	real	any_copy	side	downstream	30	26	27	10	2.0	13.0	0.771	0.698	0.733	0.73	0.536
+EC958	real	any_copy	side	both	71	46	63	20	4.0	21.0	0.797	0.74	0.767	0.759	0.607
+EC958	real	any_copy	distance	overlapping	19	13	19	0			1.0	0.594	0.745		
+EC958	real	any_copy	distance	near	24	3	24	10			0.706	0.889	0.787		
+EC958	real	any_copy	distance	far_151-300	8	1	8	6			0.571	0.889	0.696		
+EC958	real	any_copy	distance	far_301-500	0	0	0	1			0.0				
+EC958	real	any_copy	distance	far_over_500	3	0	3	0			1.0	1.0	1.0		

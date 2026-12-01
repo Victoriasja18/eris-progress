@@ -1,0 +1,9 @@
+genome	assembly_type	dimension	class	TP	FN	TP_calls	FP	precision	recall	f1
+EC958	complete	side	upstream	51	8	44	18	0.71	0.864	0.779
+EC958	complete	side	downstream	44	14	32	30	0.516	0.759	0.614
+EC958	complete	side	both	95	22	76	48	0.613	0.812	0.699
+EC958	complete	distance	overlapping	9	6	9	18	0.333	0.6	0.429
+EC958	complete	distance	near	34	21	34	7	0.829	0.618	0.708
+EC958	complete	distance	far_151-300	16	2	16	2	0.889	0.889	0.889
+EC958	complete	distance	far_301-500	1	0	1	2	0.333	1.0	0.5
+EC958	complete	distance	far_over_500	6	0	6	0	1.0	1.0	1.0

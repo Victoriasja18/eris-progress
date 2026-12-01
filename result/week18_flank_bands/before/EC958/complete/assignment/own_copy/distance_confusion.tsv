@@ -1,0 +1,4 @@
+expected	overlapping	near	far
+overlapping	36	1	0
+near	2	50	1
+far	0	1	23
