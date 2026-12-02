@@ -237,6 +237,59 @@ reason_table.columns = pd.MultiIndex.from_tuples(reason_table.columns, names=["s
 reason_table
 ```
 
+```{python}
+#| label: fig-reasons
+#| fig-cap: "Why relations are missed (FN) or wrong (FP), per score and assembly. IS-detection errors (undetected, overcall) and unplaceable genes are marked; the exact counts are in the table above."
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e7e6e2"
+COLOURS = {"Complete FASTA": "#2a78d6", "Simulated GFA": "#eb6834", "Real-reads GFA": "#1baf7a"}
+FLAGGED = {"undetected", "overcall", "unplaceable"}  # IS-detection and placement errors
+PANELS = [("Curated", "FN", "Curated: missed (FN)"), ("Curated", "FP", "Curated: wrong first flank (FP)"),
+          ("Assignment", "FN", "Assignment: missed (FN)"), ("Assignment", "FP", "Assignment: wrong first flank (FP)")]
+REASONS = {  # the order reasons are checked in; only the ones that occur in that score
+    ("Curated", "FN"): ["wrong_side", "wrong_IS", "not_found (not_reported)", "not_found (not_called)"],
+    ("Curated", "FP"): ["unplaceable", "wrong_side", "wrong_IS", "not_in_truth"],
+    ("Assignment", "FN"): ["undetected", "wrong_side", "wrong_IS", "not_found (not_reported)"],
+    ("Assignment", "FP"): ["unplaceable", "overcall", "wrong_side", "wrong_IS", "not_nearest_gene"],
+}
+
+fig, axes = plt.subplots(2, 2, figsize=(10, 7.2), facecolor=SURFACE)
+bar, gap = 0.22, 0.02  # bar thickness and the surface gap between an IS's three bars, in row units
+for ax, (score, status, title) in zip(axes.flat, PANELS):
+    reasons = REASONS[score, status]
+    ax.set_facecolor(SURFACE)
+    for i, reason in enumerate(reasons):
+        for j, (assembly, colour) in enumerate(COLOURS.items()):
+            value = reason_table.get((score, assembly), pd.Series(dtype=int)).get((status, reason), 0)
+            y = i + (j - 1) * (bar + gap)
+            ax.barh(y, value, height=bar, color=colour, linewidth=0)
+            if value == 0:  # say zero, so an absent bar is not read as missing data
+                ax.text(0.15, y, "0", va="center", ha="left", color=MUTED, fontsize=7.5)
+    ax.set_yticks(range(len(reasons)))
+    ax.set_yticklabels([f"{r}  ●" if r in FLAGGED else r for r in reasons], color=INK, fontsize=9)
+    for label, reason in zip(ax.get_yticklabels(), reasons):
+        label.set_fontweight("bold" if reason in FLAGGED else "normal")
+    ax.invert_yaxis()
+    ax.set_title(title, loc="left", color=INK, fontsize=10.5, pad=8)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="x", colors=MUTED, labelsize=8.5, length=0)
+    ax.tick_params(axis="y", length=0)
+    ax.xaxis.get_major_locator().set_params(integer=True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.set_xlabel("count", color=MUTED, fontsize=8.5)
+
+fig.legend(handles=[Patch(color=c, label=a) for a, c in COLOURS.items()], loc="upper center", ncol=3,
+           frameon=False, fontsize=9.5, labelcolor=INK, bbox_to_anchor=(0.5, 1.0))
+fig.text(0.01, 0.005, "● bold: IS-detection or placement error (undetected, overcall, unplaceable)", color=MUTED, fontsize=8.5)
+fig.tight_layout(rect=(0, 0.03, 1, 0.95), h_pad=2.5, w_pad=3)
+plt.show()
+```
+
 - **Curated FNs are mostly `not_found`**, and on the GFAs mostly `not_reported` (16, 32): pyfgs called the gene but eris reports a different one. On the complete FASTA every `not_found` is `not_called` (15), a gene-calling miss.
 - **Curated FPs are mostly `not_in_truth`** (44, 35, 30): eris's first flank is a gene that is not a truth CDS of that IS on that side. The assignment score has no such reason, since its answer key is eris's own nearest gene.
 - **Assignment FNs on the GFAs are mostly `undetected`** (10 simulated, 17 real) and, on the real-reads GFA, as many `wrong_IS` (17): eris finds the gene on the right side but names the IS differently.

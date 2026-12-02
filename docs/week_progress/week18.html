@@ -302,7 +302,7 @@ uv run eris -i ../data/contigs_shovill_simulated.gfa -d ../data/IS_n.mmi --mode 
 uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode collapse --merge-synonyms --min-identity 0.75 -o ../progress/result/week18_real_collapse
 -->
 <p>Before (the Week 14 runs) and After (eris rebased on Dimas’s <code>main</code>) both run collapse mode with <code>--merge-synonyms</code> and min identity 0.75 on the simulated and real-reads GFAs, so the only difference is the code. Truth is the chromosome-only BED for the simulated GFA (it has no plasmid) and the complete BED for the real-reads GFA, both without ISSen10 and ISSen1. A locus counts its <code>copy_number</code>.</p>
-<div id="5320a19c" class="cell" data-execution_count="1">
+<div id="53a6ea78" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matrix <span class="im">as</span> mt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -448,7 +448,7 @@ uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode 
 </div>
 </div>
 <p>IS groups where Before or After differs from the truth (copies counted):</p>
-<div id="b6c17bbe" class="cell" data-execution_count="2">
+<div id="5b7e75f6" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> copies(a):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Truth and eris copies per IS group, Before against After."""</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    runs <span class="op">=</span> {run: results[(a, run, <span class="st">"Counted Copies"</span>)][<span class="dv">1</span>].set_index(<span class="st">"IS"</span>) <span class="cf">for</span> run <span class="kw">in</span> [<span class="st">"Before"</span>, <span class="st">"After"</span>]}</span>
@@ -585,7 +585,7 @@ uv run eris -i ../data/contigs_shovill_realfastq.gfa -d ../data/IS_n.mmi --mode 
 </div>
 </div>
 <p>What the reports hold:</p>
-<div id="eccae6fe" class="cell" data-execution_count="3">
+<div id="abb36087" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> report_counts(report):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Loci, report rows, and report rows by context."""</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> pd.read_csv(report, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
@@ -700,7 +700,7 @@ its files are in result/week18_flank_bands/eris_d3ce456.
 Truth BED for the assignment score: complete BED for complete and real, chromosome-only BED for simulated.
 -->
 <p>Only the distance bands changed; the eris runs are the same, so every side score and every FN/FP reason is unchanged. The old <code>far</code> band (&gt; 150 bp) is now <code>far_151-300</code>, <code>far_301-500</code> and <code>far_over_500</code>.</p>
-<div id="1385c7e8" class="cell" data-execution_count="4">
+<div id="81ebb523" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>BANDS_DIR <span class="op">=</span> <span class="st">"../result/week18_flank_bands"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ASSEMBLY_NAMES <span class="op">=</span> {<span class="st">"complete"</span>: <span class="st">"Complete FASTA"</span>, <span class="st">"simulated"</span>: <span class="st">"Simulated GFA"</span>, <span class="st">"real"</span>: <span class="st">"Real-reads GFA"</span>}</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>SCORES <span class="op">=</span> {<span class="st">"Curated"</span>: <span class="st">"</span><span class="sc">{run}</span><span class="st">/EC958/</span><span class="sc">{a}</span><span class="st">/metrics.tsv"</span>, <span class="st">"Assignment (any_copy)"</span>: <span class="st">"</span><span class="sc">{run}</span><span class="st">/EC958/</span><span class="sc">{a}</span><span class="st">/assignment/any_copy/metrics.tsv"</span>}</span>
@@ -1216,7 +1216,7 @@ Truth BED for the assignment score: complete BED for complete and real, chromoso
 </div>
 </div>
 <p>Band agreement (share of found relations whose eris band equals the truth band):</p>
-<div id="8cd38288" class="cell" data-execution_count="5">
+<div id="0e151831" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> agreement(score, run, a):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score <span class="op">==</span> <span class="st">"Curated"</span>:</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        d <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>BANDS_DIR<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>run<span class="sc">}</span><span class="ss">/EC958/</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">/details.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
@@ -1294,7 +1294,7 @@ dropped and --edge-rule removed.
 <p>ISSen10 and ISSen1 should not be in the truth, so they are now removed from both truth BEDs and from the curated relations (5 rows). This raises curated recall (complete 0.812 → 0.841, simulated 0.638 → 0.667, real 0.513 → 0.531), since all their relations were misses, and lowers the assignment score’s <code>undetected</code> by 4 on every assembly; the assignment headline does not change, because <code>undetected</code> is already left out of it.</p>
 <p>The <strong>curated score</strong> asks “are these the right genes?” (eris against the curated RefSeq relations, so gene-calling errors count). The <strong>assignment score</strong> asks “did eris attach its own genes to the right side of the right IS?” (the answer key is the nearest gene eris itself called, so gene-calling errors cannot count).</p>
 <p>Genes inside any IS copy are skipped, so the expected gene is the first one beyond a neighbouring IS; but when a neighbouring IS lies at least as near, the gene inside that neighbour (its transposase) is also accepted, scored at its own distance. Headline precision and recall leave out the IS-detection errors (<code>overcall</code>, <code>undetected</code>).</p>
-<div id="38e3bf23" class="cell" data-execution_count="6">
+<div id="98e84fc7" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> side_rows(path, a, score):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pd.read_csv(path, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> m[m[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="st">"side"</span>][[<span class="st">"class"</span>, <span class="st">"TP"</span>, <span class="st">"FN"</span>, <span class="st">"FP"</span>, <span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"f1"</span>]]</span>
@@ -1600,7 +1600,7 @@ dropped and --edge-rule removed.
 </div>
 </div>
 <p>Both sides, F1:</p>
-<div id="63347a11" class="cell" data-execution_count="7">
+<div id="50444ec8" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>both <span class="op">=</span> side[side[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"both"</span>].pivot(index<span class="op">=</span><span class="st">"assembly"</span>, columns<span class="op">=</span><span class="st">"score"</span>, values<span class="op">=</span><span class="st">"f1"</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>both.loc[<span class="bu">list</span>(ASSEMBLY_NAMES.values()), [<span class="st">"Curated"</span>, <span class="st">"Assignment, old any_copy"</span>, <span class="st">"Assignment, neighbour accepted"</span>]].<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -1735,7 +1735,7 @@ dropped and --edge-rule removed.
 </tbody>
 </table>
 <p>Miss causes of <code>not_found</code>: <code>budget</code> (found by the hops-20 run), <code>not_reported</code> (the gene was called but eris does not report it as this flank), <code>not_called</code> (curated only: no called gene matches the truth CDS).</p>
-<div id="756b1882" class="cell" data-execution_count="8">
+<div id="48bf5c7a" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reasons(path, score, assembly):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Counts of TP/FN/FP by reason, with FN not_found split by miss cause."""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> pd.read_csv(path, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, keep_default_na<span class="op">=</span><span class="va">False</span>)</span>
@@ -1902,6 +1902,68 @@ dropped and --edge-rule removed.
 </tbody>
 </table>
 
+</div>
+</div>
+</div>
+<div id="cell-fig-reasons" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>SURFACE, INK, MUTED, GRID <span class="op">=</span> <span class="st">"#fcfcfb"</span>, <span class="st">"#0b0b0b"</span>, <span class="st">"#52514e"</span>, <span class="st">"#e7e6e2"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>COLOURS <span class="op">=</span> {<span class="st">"Complete FASTA"</span>: <span class="st">"#2a78d6"</span>, <span class="st">"Simulated GFA"</span>: <span class="st">"#eb6834"</span>, <span class="st">"Real-reads GFA"</span>: <span class="st">"#1baf7a"</span>}</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>FLAGGED <span class="op">=</span> {<span class="st">"undetected"</span>, <span class="st">"overcall"</span>, <span class="st">"unplaceable"</span>}  <span class="co"># IS-detection and placement errors</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>PANELS <span class="op">=</span> [(<span class="st">"Curated"</span>, <span class="st">"FN"</span>, <span class="st">"Curated: missed (FN)"</span>), (<span class="st">"Curated"</span>, <span class="st">"FP"</span>, <span class="st">"Curated: wrong first flank (FP)"</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>          (<span class="st">"Assignment"</span>, <span class="st">"FN"</span>, <span class="st">"Assignment: missed (FN)"</span>), (<span class="st">"Assignment"</span>, <span class="st">"FP"</span>, <span class="st">"Assignment: wrong first flank (FP)"</span>)]</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>REASONS <span class="op">=</span> {  <span class="co"># the order reasons are checked in; only the ones that occur in that score</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Curated"</span>, <span class="st">"FN"</span>): [<span class="st">"wrong_side"</span>, <span class="st">"wrong_IS"</span>, <span class="st">"not_found (not_reported)"</span>, <span class="st">"not_found (not_called)"</span>],</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Curated"</span>, <span class="st">"FP"</span>): [<span class="st">"unplaceable"</span>, <span class="st">"wrong_side"</span>, <span class="st">"wrong_IS"</span>, <span class="st">"not_in_truth"</span>],</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Assignment"</span>, <span class="st">"FN"</span>): [<span class="st">"undetected"</span>, <span class="st">"wrong_side"</span>, <span class="st">"wrong_IS"</span>, <span class="st">"not_found (not_reported)"</span>],</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Assignment"</span>, <span class="st">"FP"</span>): [<span class="st">"unplaceable"</span>, <span class="st">"overcall"</span>, <span class="st">"wrong_side"</span>, <span class="st">"wrong_IS"</span>, <span class="st">"not_nearest_gene"</span>],</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">7.2</span>), facecolor<span class="op">=</span>SURFACE)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>bar, gap <span class="op">=</span> <span class="fl">0.22</span>, <span class="fl">0.02</span>  <span class="co"># bar thickness and the surface gap between an IS's three bars, in row units</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (score, status, title) <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, PANELS):</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    reasons <span class="op">=</span> REASONS[score, status]</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    ax.set_facecolor(SURFACE)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, reason <span class="kw">in</span> <span class="bu">enumerate</span>(reasons):</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j, (assembly, colour) <span class="kw">in</span> <span class="bu">enumerate</span>(COLOURS.items()):</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>            value <span class="op">=</span> reason_table.get((score, assembly), pd.Series(dtype<span class="op">=</span><span class="bu">int</span>)).get((status, reason), <span class="dv">0</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>            y <span class="op">=</span> i <span class="op">+</span> (j <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (bar <span class="op">+</span> gap)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>            ax.barh(y, value, height<span class="op">=</span>bar, color<span class="op">=</span>colour, linewidth<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> value <span class="op">==</span> <span class="dv">0</span>:  <span class="co"># say zero, so an absent bar is not read as missing data</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>                ax.text(<span class="fl">0.15</span>, y, <span class="st">"0"</span>, va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"left"</span>, color<span class="op">=</span>MUTED, fontsize<span class="op">=</span><span class="fl">7.5</span>)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(reasons)))</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    ax.set_yticklabels([<span class="ss">f"</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">  ●"</span> <span class="cf">if</span> r <span class="kw">in</span> FLAGGED <span class="cf">else</span> r <span class="cf">for</span> r <span class="kw">in</span> reasons], color<span class="op">=</span>INK, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label, reason <span class="kw">in</span> <span class="bu">zip</span>(ax.get_yticklabels(), reasons):</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>        label.set_fontweight(<span class="st">"bold"</span> <span class="cf">if</span> reason <span class="kw">in</span> FLAGGED <span class="cf">else</span> <span class="st">"normal"</span>)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    ax.invert_yaxis()</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, loc<span class="op">=</span><span class="st">"left"</span>, color<span class="op">=</span>INK, fontsize<span class="op">=</span><span class="fl">10.5</span>, pad<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    ax.xaxis.grid(<span class="va">True</span>, color<span class="op">=</span>GRID, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    ax.set_axisbelow(<span class="va">True</span>)</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">"x"</span>, colors<span class="op">=</span>MUTED, labelsize<span class="op">=</span><span class="fl">8.5</span>, length<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">"y"</span>, length<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    ax.xaxis.get_major_locator().set_params(integer<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> side <span class="kw">in</span> (<span class="st">"top"</span>, <span class="st">"right"</span>, <span class="st">"left"</span>):</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>        ax.spines[side].set_visible(<span class="va">False</span>)</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    ax.spines[<span class="st">"bottom"</span>].set_color(GRID)</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"count"</span>, color<span class="op">=</span>MUTED, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>fig.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>a) <span class="cf">for</span> a, c <span class="kw">in</span> COLOURS.items()], loc<span class="op">=</span><span class="st">"upper center"</span>, ncol<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>           frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="fl">9.5</span>, labelcolor<span class="op">=</span>INK, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>))</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>fig.text(<span class="fl">0.01</span>, <span class="fl">0.005</span>, <span class="st">"● bold: IS-detection or placement error (undetected, overcall, unplaceable)"</span>, color<span class="op">=</span>MUTED, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">0.03</span>, <span class="dv">1</span>, <span class="fl">0.95</span>), h_pad<span class="op">=</span><span class="fl">2.5</span>, w_pad<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-reasons" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reasons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="week18_files/figure-html/fig-reasons-output-1.png" width="955" height="703" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reasons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Why relations are missed (FN) or wrong (FP), per score and assembly. IS-detection errors (undetected, overcall) and unplaceable genes are marked; the exact counts are in the table above.
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
