@@ -49,6 +49,8 @@ website:
             href: week_progress/week17.qmd
           - text: "Week 18"
             href: week_progress/week18.qmd
+          - text: "Week 19"
+            href: week_progress/week19.qmd
       - text: "Eris Meeting"
         menu:
           - text: "28th July"

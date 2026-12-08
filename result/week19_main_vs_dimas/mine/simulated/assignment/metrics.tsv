@@ -1,0 +1,9 @@
+version	assembly_type	dimension	class	TP	FN	TP_calls	FP	overcall	undetected	precision	recall	f1	precision_inclusive	recall_inclusive
+mine	simulated	side	upstream	41	4	32	14	2.0		0.727	0.911	0.809	0.696	0.911
+mine	simulated	side	downstream	44	2	30	6	2.0		0.882	0.957	0.918	0.833	0.957
+mine	simulated	side	both	85	6	62	20	4.0		0.795	0.934	0.859	0.756	0.934
+mine	simulated	distance	overlapping	32	0	32	0			1.0	1.0	1.0		
+mine	simulated	distance	near	40	2	40	0			1.0	0.952	0.976		
+mine	simulated	distance	far_151-300	7	0	7	1			0.875	1.0	0.933		
+mine	simulated	distance	far_301-500	1	0	1	0			1.0	1.0	1.0		
+mine	simulated	distance	far_over_500	3	0	3	1			0.75	1.0	0.857		

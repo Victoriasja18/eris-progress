@@ -1,0 +1,9 @@
+version	assembly_type	dimension	class	TP	FN	TP_calls	FP	overcall	undetected	precision	recall	f1	precision_inclusive	recall_inclusive
+mine	real	side	upstream	53	6	40	9	2.0		0.851	0.898	0.874	0.816	0.898
+mine	real	side	downstream	52	2	31	9	2.0		0.816	0.963	0.883	0.775	0.963
+mine	real	side	both	105	8	71	18	4.0		0.835	0.929	0.88	0.798	0.929
+mine	real	distance	overlapping	47	1	47	4			0.922	0.979	0.949		
+mine	real	distance	near	37	5	37	0			1.0	0.881	0.937		
+mine	real	distance	far_151-300	11	0	11	1			0.917	1.0	0.957		
+mine	real	distance	far_301-500	1	0	1	0			1.0	1.0	1.0		
+mine	real	distance	far_over_500	3	0	3	1			0.75	1.0	0.857		

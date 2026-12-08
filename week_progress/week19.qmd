@@ -1,0 +1,159 @@
+---
+title: "Week 19"
+author: "Victoria Sjalim"
+date: "2026-7-12"
+format: html
+execute:
+  freeze: auto
+---
+
+# My `main` against Dimas's `main`: the assignment score
+
+<!--
+eris, two versions, installed each in its own venv:
+  mine  = Victoriasja18/eris main f19859f
+  dimas = adimascf/eris main e0d4202
+Both run on the same inputs with the same settings (result/week19_main_vs_dimas/run_eris.sh):
+  eris -i <assembly> -d ../data/IS_n.mmi -o <out>/h<hops> --mode collapse --hops <3|20> -c 0.30 -t 2
+  (mine writes <out>/h3/h3_*: its -o now makes a folder; Dimas's writes <out>/h3_*)
+Scored with eris-validation 3b7e739 (assignment-score branch), which reads eris's 1-based gene IDs:
+  erisval assign --report h3_report.tsv --assembly <assembly> --assembly-gff h3_assembly.gff --loci-fasta h3_loci.fasta
+      --reach-report h20_report.tsv --reference ../data/EC958_complete_genome.fasta --is-bed <bed>
+      --groups <eris>/tests/isoform_groups.tsv -o <version>/<assembly>/assignment
+Truth BED: complete BED for complete and real, chromosome-only BED for simulated.
+The curated score was not run this week.
+-->
+
+My `main` (`Victoriasja18/eris` f19859f) and Dimas's `main` (`adimascf/eris` e0d4202) split at a common commit:
+
+- **Mine adds** `--merge-synonyms`, naming a stitched IS by its best total score over the whole path (near-tied relatives such as IS600 / ISSd1 / ISSfl10 compete for the name), consuming a dropped chain's own hits, a GFF of the reported genes only, and `-o` writing each run into a new folder.
+- **Dimas's adds** one change: collapse is the default mode.
+
+<!-- Both ran collapse mode with the same settings on the three EC958 assemblies (`--merge-synonyms` is off by default, so it was not tested here), and both were scored with the **assignment score** only: did eris attach its own genes to the right side of the right IS? The answer key is the nearest gene eris itself called, so gene-calling errors cannot count.  -->
+
+```{python}
+import pandas as pd
+
+RUN_DIR = "../result/week19_main_vs_dimas"
+VERSIONS = {"mine": "Vira", "dimas": "Dimas"}
+ASSEMBLY_NAMES = {"complete": "Complete FASTA", "simulated": "Simulated GFA", "real": "Real-reads GFA"}
+COLUMNS = ["class", "TP", "FN", "FP", "precision", "recall", "f1"]
+
+
+def metrics(v, a):
+    return pd.read_csv(f"{RUN_DIR}/{v}/{a}/assignment/metrics.tsv", sep="\t")
+
+
+def details(v, a):
+    return pd.read_csv(f"{RUN_DIR}/{v}/{a}/assignment/details.tsv", sep="\t").set_index("metric")["value"]
+
+
+def relations(v, a):
+    return pd.read_csv(f"{RUN_DIR}/{v}/{a}/assignment/relations.tsv", sep="\t", keep_default_na=False)
+
+
+def same(v_tables):
+    """Whether my and Dimas's tables are equal once the version label and the random locus IDs are left out."""
+    mine, dimas = (t.drop(columns=["version", "eris_locus"], errors="ignore") for t in v_tables)
+    sort = lambda t: t.sort_values(list(t.columns)).reset_index(drop=True)
+    return sort(mine).equals(sort(dimas))
+
+
+# pd.DataFrame({name: {"metrics": same([metrics(v, a) for v in VERSIONS]),"details": same([details(v, a).reset_index() for v in VERSIONS]),
+#                      "relations": same([relations(v, a) for v in VERSIONS])}
+#               for a, name in ASSEMBLY_NAMES.items()}).rename_axis("same in both versions")
+```
+
+**The two versions score exactly the same** on every assembly: every metric, every detail and every relation row, once the random locus IDs are left out. The eris reports themselves have the same rows too. My naming changes are switched on, but on EC958 no near-tied relative ever won a path, so no IS was named or counted differently. The tables below are therefore one set of numbers for both versions.
+
+## Side
+
+```{python}
+def side_rows(a):
+    m = metrics("mine", a)
+    return m[m["dimension"] == "side"][COLUMNS].assign(assembly=ASSEMBLY_NAMES[a])
+
+
+side = pd.concat([side_rows(a) for a in ASSEMBLY_NAMES])
+side.set_index(["assembly", "class"]).round(3)
+```
+
+FN and FP by reason, with the IS-detection errors left out of the headline:
+
+```{python}
+REASONS = ["FN_wrong_side", "FN_wrong_IS", "FN_not_found", "miss_budget", "miss_not_reported",
+           "FP_wrong_side", "FP_wrong_IS", "FP_not_nearest_gene", "FP_overcall", "found_via_neighbour", "undetected"]
+reasons = pd.DataFrame({name: details("mine", a).reindex(REASONS) for a, name in ASSEMBLY_NAMES.items()})
+counts = reasons.drop(index="undetected").fillna(0).astype(int).astype(object)
+pd.concat([counts, reasons.loc[["undetected"]].fillna("NA")])  # undetected: not computed for these eris versions
+```
+
+- **Side F1** is 0.954 on the complete FASTA, 0.859 on the simulated GFA and 0.880 on the real-reads GFA, for both versions.
+- **Precision is the weaker half on the GFAs**, almost all from `not_nearest_gene` (14 simulated, 9 real): eris reports a gene farther out first, mostly upstream (simulated upstream precision 0.727).
+- **Misses are few** (4, 6 and 8): `wrong_IS` on the GFAs (3 and 5, the gene found on the right side but under a differently named IS) and `wrong_side` (4, 2, 2). One miss per assembly is `budget` (found only with 20 hops).
+- The 4 `overcall`s on every assembly are still the ISEc49 loci with no ISEc49 in the BED.
+- **`undetected` is not computed**: these eris versions' `_loci.fasta` headers give the scorer no locus locations, so a truth IS copy that no locus covers is not told apart. Week 18 used eris d3ce456 (`feat/loci-fasta-location`) to get it, so these numbers are not directly comparable with Week 18's.
+
+## Distance
+
+For a found relation, the expected and the reported gene are the same pyfgs gene, so a distance error is only where eris puts the IS end against the BED. Bands: overlapping, near (0–150 bp) and far (over 150 bp). The scorer splits far into 151–300, 301–500 and over 500 bp; here those are one band, recounted from the relation rows, so a relation that eris puts in a different far sub-band than expected now counts as right.
+
+```{python}
+def far(band):
+    return "far" if str(band).startswith("far") else band
+
+
+def found(a):
+    r = relations("mine", a)
+    found = r[(r["kind"] == "relation") & (r["status"] == "TP")].copy()
+    found["expected"], found["eris"] = found["expected_band"].map(far), found["eris_band"].map(far)
+    return found
+
+
+def distance_rows(a):
+    """Per band, TP (expected and eris in it), FN (expected in it, eris elsewhere) and FP (eris in it, expected elsewhere)."""
+    f, rows = found(a), []
+    for band in ["overlapping", "near", "far"]:
+        tp = ((f["expected"] == band) & (f["eris"] == band)).sum()
+        fn = ((f["expected"] == band) & (f["eris"] != band)).sum()
+        fp = ((f["eris"] == band) & (f["expected"] != band)).sum()
+        rows.append({"class": band, "TP": tp, "FN": fn, "FP": fp, "precision": tp / (tp + fp),
+                     "recall": tp / (tp + fn), "f1": 2 * tp / (2 * tp + fp + fn), "assembly": ASSEMBLY_NAMES[a]})
+    return pd.DataFrame(rows)
+
+
+bands = pd.concat([distance_rows(a) for a in ASSEMBLY_NAMES])
+bands.set_index(["assembly", "class"]).round(3)
+```
+
+Distance error over the found relations:
+
+```{python}
+DISTANCE = {"distance_n": "found relations", "distance_within_10bp": "within 10 bp", "distance_within_50bp": "within 50 bp",
+            "distance_median_abs_error": "median error (bp)", "distance_max_abs_error": "max error (bp)"}
+errors = pd.DataFrame({name: details("mine", a).reindex(DISTANCE).rename(DISTANCE) for a, name in ASSEMBLY_NAMES.items()})
+errors.loc["band agreement"] = [(found(a)["expected"] == found(a)["eris"]).mean() for a in ASSEMBLY_NAMES]
+errors.round(3)
+```
+
+Every found relation whose eris band is not the expected band:
+
+```{python}
+def wrong_band(a):
+    f = found(a)
+    wrong = f[f["expected"] != f["eris"]]
+    return wrong[["group", "side", "expected_distance", "eris_distance", "expected", "eris",
+                  "distance_error", "eris_context", "eris_hops"]].assign(assembly=ASSEMBLY_NAMES[a])
+
+
+pd.concat([wrong_band(a) for a in ASSEMBLY_NAMES]).rename(
+    columns={"expected": "expected_band", "eris": "eris_band"}).set_index(["assembly", "group", "side"])
+```
+
+- **Distances are mostly exact**: the median error is 0 bp on every assembly and over 92% of found relations are within 10 bp. Band agreement is 0.956, 0.976 and 0.943.
+- **Few relations land in the wrong band**: 5 of 114 on the complete FASTA, 2 of 85 simulated and 6 of 105 real. With one far band, only the complete FASTA changes: IS1A downstream (expected 451 bp, eris 292 bp) was wrong between the 301–500 and 151–300 sub-bands and is now right.
+- **The same ISCfr4 downstream gene is wrong on all three assemblies**: expected 74 bp, eris says 193 bp (near → far), so eris puts this IS's downstream end about 120 bp inside the BED's.
+- **ISEc12 upstream** is near (2–19 bp) in the BED but overlapping in eris on the complete FASTA and the real-reads GFA: small end shifts that cross the near/overlapping boundary.
+- **The two big errors are on the GFAs**: IS1A downstream on the simulated GFA (expected 100 bp, eris 1,045 bp) and IS26 downstream on the real-reads GFA (expected −68 bp, overlapping; eris 1,743 bp, one hop away). Both are copies on a collapsed repeat, where eris measures from one IS end across the graph to the gene. They make the max errors (945 and 1,743 bp) and are FPs in the far band.
+- **Every band is reliable**: F1 is 0.937–1.000 on every assembly. Far is 0.958 on the complete FASTA, 0.917 simulated and 0.938 real; its FPs are the relations above that eris places beyond 150 bp (ISCfr4 everywhere, plus IS1A on the simulated GFA and IS26 on the real-reads GFA).
+
