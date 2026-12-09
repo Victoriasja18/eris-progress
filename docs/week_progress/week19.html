@@ -317,7 +317,7 @@ The curated score was not run this week.
 <li><strong>Dimas’s adds</strong> one change: collapse is the default mode.</li>
 </ul>
 <!-- Both ran collapse mode with the same settings on the three EC958 assemblies (`--merge-synonyms` is off by default, so it was not tested here), and both were scored with the **assignment score** only: did eris attach its own genes to the right side of the right IS? The answer key is the nearest gene eris itself called, so gene-calling errors cannot count.  -->
-<div id="b0844150" class="cell" data-execution_count="1">
+<div id="1ee9ab06" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>RUN_DIR <span class="op">=</span> <span class="st">"../result/week19_main_vs_dimas"</span></span>
@@ -352,7 +352,7 @@ The curated score was not run this week.
 <p><strong>The two versions score exactly the same</strong> on every assembly: every metric, every detail and every relation row, once the random locus IDs are left out. The eris reports themselves have the same rows too. My naming changes are switched on, but on EC958 no near-tied relative ever won a path, so no IS was named or counted differently. The tables below are therefore one set of numbers for both versions.</p>
 <section id="side" class="level2">
 <h2 class="anchored" data-anchor-id="side">Side</h2>
-<div id="72583c3c" class="cell" data-execution_count="2">
+<div id="e9105646" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> side_rows(a):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> metrics(<span class="st">"mine"</span>, a)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m[m[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="st">"side"</span>][COLUMNS].assign(assembly<span class="op">=</span>ASSEMBLY_NAMES[a])</span>
@@ -479,7 +479,7 @@ The curated score was not run this week.
 </div>
 </div>
 <p>FN and FP by reason, with the IS-detection errors left out of the headline:</p>
-<div id="c515a9b7" class="cell" data-execution_count="3">
+<div id="1001ea9b" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>REASONS <span class="op">=</span> [<span class="st">"FN_wrong_side"</span>, <span class="st">"FN_wrong_IS"</span>, <span class="st">"FN_not_found"</span>, <span class="st">"miss_budget"</span>, <span class="st">"miss_not_reported"</span>,</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">"FP_wrong_side"</span>, <span class="st">"FP_wrong_IS"</span>, <span class="st">"FP_not_nearest_gene"</span>, <span class="st">"FP_overcall"</span>, <span class="st">"found_via_neighbour"</span>, <span class="st">"undetected"</span>]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>reasons <span class="op">=</span> pd.DataFrame({name: details(<span class="st">"mine"</span>, a).reindex(REASONS) <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()})</span>
@@ -580,7 +580,205 @@ The curated score was not run this week.
 <ul>
 <li><strong>Side F1</strong> is 0.954 on the complete FASTA, 0.859 on the simulated GFA and 0.880 on the real-reads GFA, for both versions.</li>
 <li><strong>Precision is the weaker half on the GFAs</strong>, almost all from <code>not_nearest_gene</code> (14 simulated, 9 real): eris reports a gene farther out first, mostly upstream (simulated upstream precision 0.727).</li>
-<li><strong>Misses are few</strong> (4, 6 and 8): <code>wrong_IS</code> on the GFAs (3 and 5, the gene found on the right side but under a differently named IS) and <code>wrong_side</code> (4, 2, 2). One miss per assembly is <code>budget</code> (found only with 20 hops).</li>
+<li><strong>Misses are few</strong> (4, 6 and 8): <code>wrong_IS</code> on the GFAs (3 and 5, the gene found on the right side but under a differently named IS) and <code>wrong_side</code> (4, 2, 2). One miss per assembly is <code>budget</code> (found only with 20 hops). Every <code>wrong_side</code> and <code>not_nearest_gene</code> FP on the two GFAs, with its IS, where its gene places on the reference and how eris reports it:</li>
+</ul>
+<div id="21f7c760" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> false_flanks(a):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> relations(<span class="st">"mine"</span>, a)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    fp <span class="op">=</span> r[(r[<span class="st">"kind"</span>] <span class="op">==</span> <span class="st">"flank"</span>) <span class="op">&amp;</span> r[<span class="st">"reason"</span>].isin([<span class="st">"wrong_side"</span>, <span class="st">"not_nearest_gene"</span>])]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fp[[<span class="st">"reason"</span>, <span class="st">"group"</span>, <span class="st">"eris_target"</span>, <span class="st">"eris_placement"</span>, <span class="st">"eris_context"</span>]].assign(assembly<span class="op">=</span>ASSEMBLY_NAMES[a])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>pd.concat([false_flanks(a) <span class="cf">for</span> a <span class="kw">in</span> [<span class="st">"simulated"</span>, <span class="st">"real"</span>]]).rename(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="st">"group"</span>: <span class="st">"IS"</span>, <span class="st">"eris_placement"</span>: <span class="st">"location"</span>}).sort_values(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"assembly"</span>, <span class="st">"reason"</span>], kind<span class="op">=</span><span class="st">"stable"</span>).set_index([<span class="st">"assembly"</span>, <span class="st">"reason"</span>, <span class="st">"IS"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">eris_target</th>
+<th data-quarto-table-cell-role="th">location</th>
+<th data-quarto-table-cell-role="th">eris_context</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">assembly</th>
+<th data-quarto-table-cell-role="th">reason</th>
+<th data-quarto-table-cell-role="th">IS</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="10" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
+<th rowspan="9" data-quarto-table-cell-role="th" data-valign="top">not_nearest_gene</th>
+<th data-quarto-table-cell-role="th">ISEc8</th>
+<td>ISEc8_IS66_unknown_stitched</td>
+<td>HG941718.1:3315775-3316003(-)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc8</th>
+<td>ISEc8_IS66_unknown_stitched</td>
+<td>HG941718.1:4916194-4916410(-)</td>
+<td>DOWNSTREAM</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS1X1</th>
+<td>IS1F_IS1_unknown_stitched</td>
+<td>HG941718.1:4953721-4953862(+)</td>
+<td>OVERLAPPING_END</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS1X1</th>
+<td>IS1F_IS1_unknown_stitched</td>
+<td>HG941718.1:4140099-4140240(-)</td>
+<td>OVERLAPPING_END</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS1A</th>
+<td>IS1A_IS1_unknown_stitched</td>
+<td>HG941719.1:120422-120623(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS3411</th>
+<td>IS629_IS3_IS51_stitched</td>
+<td>HG941718.1:4155642-4156137(-)</td>
+<td>OVERLAPPING_END</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS600</th>
+<td>IS600_IS3_IS3_stitched</td>
+<td>HG941718.1:3312655-3312829(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc22</th>
+<td>ISEc22_IS66_unknown</td>
+<td>HG941718.1:3337139-3337217(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ISCfr4</th>
+<td>ISCfr4_IS30_unknown</td>
+<td>HG941718.1:1365795-1366380(+)</td>
+<td>OVERLAPPING_END</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">wrong_side</th>
+<th data-quarto-table-cell-role="th">IS609</th>
+<td>IS609_IS200/IS605_IS605_stitched</td>
+<td>HG941718.1:2104200-2104614(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="odd">
+<th rowspan="15" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
+<th rowspan="14" data-quarto-table-cell-role="th" data-valign="top">not_nearest_gene</th>
+<th data-quarto-table-cell-role="th">ISEc8</th>
+<td>ISEc8_IS66_unknown_stitched</td>
+<td>HG941718.1:3315775-3316045(-)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS1X1</th>
+<td>IS1F_IS1_unknown_stitched</td>
+<td>HG941718.1:4140738-4140804(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS1X1</th>
+<td>IS1F_IS1_unknown_stitched</td>
+<td>HG941718.1:4140738-4140804(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS600</th>
+<td>IS600_IS3_IS3_stitched</td>
+<td>HG941718.1:3312655-3312829(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ISEc12</th>
+<td>ISEc12_IS21_unknown_stitched</td>
+<td>HG941718.1:4971566-4971881(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc12</th>
+<td>ISEc12_IS21_unknown_stitched</td>
+<td>HG941718.1:3110277-3111900(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS30</th>
+<td>IS30_IS30_unknown</td>
+<td>HG941718.1:4943209-4943287(+)</td>
+<td>DOWNSTREAM</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISEc22</th>
+<td>ISEc22_IS66_unknown</td>
+<td>HG941718.1:3336944-3337136(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS3411</th>
+<td>IS1203_IS3_IS51</td>
+<td>HG941718.1:3294071-3294200(-)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ISCfr4</th>
+<td>ISCfr4_IS30_unknown</td>
+<td>HG941718.1:1365795-1366380(+)</td>
+<td>OVERLAPPING_END</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS3411</th>
+<td>IS629_IS3_IS51</td>
+<td>HG941718.1:4156671-4158180(-)</td>
+<td>UPSTREAM</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS3411</th>
+<td>IS629_IS3_IS51</td>
+<td>HG941718.1:4155981-4156059(+)</td>
+<td>DOWNSTREAM</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IS1A</th>
+<td>IS1R_IS1_unknown</td>
+<td>HG941718.1:2385223-2385394(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IS1A</th>
+<td>IS1R_IS1_unknown</td>
+<td>HG941719.1:67387-67654(+)</td>
+<td>OVERLAPPING_END</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">wrong_side</th>
+<th data-quarto-table-cell-role="th">IS609</th>
+<td>IS609_IS200/IS605_IS605_stitched</td>
+<td>HG941718.1:2104089-2104614(+)</td>
+<td>OVERLAPPING_START</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
 <li>The 4 <code>overcall</code>s on every assembly are still the ISEc49 loci with no ISEc49 in the BED.</li>
 <li><strong><code>undetected</code> is not computed</strong>: these eris versions’ <code>_loci.fasta</code> headers give the scorer no locus locations, so a truth IS copy that no locus covers is not told apart. Week 18 used eris d3ce456 (<code>feat/loci-fasta-location</code>) to get it, so these numbers are not directly comparable with Week 18’s.</li>
 </ul>
@@ -588,33 +786,33 @@ The curated score was not run this week.
 <section id="distance" class="level2">
 <h2 class="anchored" data-anchor-id="distance">Distance</h2>
 <p>For a found relation, the expected and the reported gene are the same pyfgs gene, so a distance error is only where eris puts the IS end against the BED. Bands: overlapping, near (0–150 bp) and far (over 150 bp). The scorer splits far into 151–300, 301–500 and over 500 bp; here those are one band, recounted from the relation rows, so a relation that eris puts in a different far sub-band than expected now counts as right.</p>
-<div id="a0feb7b1" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> far(band):</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"far"</span> <span class="cf">if</span> <span class="bu">str</span>(band).startswith(<span class="st">"far"</span>) <span class="cf">else</span> band</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> found(a):</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> relations(<span class="st">"mine"</span>, a)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> r[(r[<span class="st">"kind"</span>] <span class="op">==</span> <span class="st">"relation"</span>) <span class="op">&amp;</span> (r[<span class="st">"status"</span>] <span class="op">==</span> <span class="st">"TP"</span>)].copy()</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    found[<span class="st">"expected"</span>], found[<span class="st">"eris"</span>] <span class="op">=</span> found[<span class="st">"expected_band"</span>].<span class="bu">map</span>(far), found[<span class="st">"eris_band"</span>].<span class="bu">map</span>(far)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> found</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> distance_rows(a):</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Per band, TP (expected and eris in it), FN (expected in it, eris elsewhere) and FP (eris in it, expected elsewhere)."""</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    f, rows <span class="op">=</span> found(a), []</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> band <span class="kw">in</span> [<span class="st">"overlapping"</span>, <span class="st">"near"</span>, <span class="st">"far"</span>]:</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        tp <span class="op">=</span> ((f[<span class="st">"expected"</span>] <span class="op">==</span> band) <span class="op">&amp;</span> (f[<span class="st">"eris"</span>] <span class="op">==</span> band)).<span class="bu">sum</span>()</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        fn <span class="op">=</span> ((f[<span class="st">"expected"</span>] <span class="op">==</span> band) <span class="op">&amp;</span> (f[<span class="st">"eris"</span>] <span class="op">!=</span> band)).<span class="bu">sum</span>()</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        fp <span class="op">=</span> ((f[<span class="st">"eris"</span>] <span class="op">==</span> band) <span class="op">&amp;</span> (f[<span class="st">"expected"</span>] <span class="op">!=</span> band)).<span class="bu">sum</span>()</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"class"</span>: band, <span class="st">"TP"</span>: tp, <span class="st">"FN"</span>: fn, <span class="st">"FP"</span>: fp, <span class="st">"precision"</span>: tp <span class="op">/</span> (tp <span class="op">+</span> fp),</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"recall"</span>: tp <span class="op">/</span> (tp <span class="op">+</span> fn), <span class="st">"f1"</span>: <span class="dv">2</span> <span class="op">*</span> tp <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> tp <span class="op">+</span> fp <span class="op">+</span> fn), <span class="st">"assembly"</span>: ASSEMBLY_NAMES[a]})</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(rows)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>bands <span class="op">=</span> pd.concat([distance_rows(a) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES])</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>bands.set_index([<span class="st">"assembly"</span>, <span class="st">"class"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="ee0fa406" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> far(band):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"far"</span> <span class="cf">if</span> <span class="bu">str</span>(band).startswith(<span class="st">"far"</span>) <span class="cf">else</span> band</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> found(a):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> relations(<span class="st">"mine"</span>, a)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> r[(r[<span class="st">"kind"</span>] <span class="op">==</span> <span class="st">"relation"</span>) <span class="op">&amp;</span> (r[<span class="st">"status"</span>] <span class="op">==</span> <span class="st">"TP"</span>)].copy()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    found[<span class="st">"expected"</span>], found[<span class="st">"eris"</span>] <span class="op">=</span> found[<span class="st">"expected_band"</span>].<span class="bu">map</span>(far), found[<span class="st">"eris_band"</span>].<span class="bu">map</span>(far)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> found</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> distance_rows(a):</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Per band, TP (expected and eris in it), FN (expected in it, eris elsewhere) and FP (eris in it, expected elsewhere)."""</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    f, rows <span class="op">=</span> found(a), []</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> band <span class="kw">in</span> [<span class="st">"overlapping"</span>, <span class="st">"near"</span>, <span class="st">"far"</span>]:</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        tp <span class="op">=</span> ((f[<span class="st">"expected"</span>] <span class="op">==</span> band) <span class="op">&amp;</span> (f[<span class="st">"eris"</span>] <span class="op">==</span> band)).<span class="bu">sum</span>()</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        fn <span class="op">=</span> ((f[<span class="st">"expected"</span>] <span class="op">==</span> band) <span class="op">&amp;</span> (f[<span class="st">"eris"</span>] <span class="op">!=</span> band)).<span class="bu">sum</span>()</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        fp <span class="op">=</span> ((f[<span class="st">"eris"</span>] <span class="op">==</span> band) <span class="op">&amp;</span> (f[<span class="st">"expected"</span>] <span class="op">!=</span> band)).<span class="bu">sum</span>()</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"class"</span>: band, <span class="st">"TP"</span>: tp, <span class="st">"FN"</span>: fn, <span class="st">"FP"</span>: fp, <span class="st">"precision"</span>: tp <span class="op">/</span> (tp <span class="op">+</span> fp),</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"recall"</span>: tp <span class="op">/</span> (tp <span class="op">+</span> fn), <span class="st">"f1"</span>: <span class="dv">2</span> <span class="op">*</span> tp <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> tp <span class="op">+</span> fp <span class="op">+</span> fn), <span class="st">"assembly"</span>: ASSEMBLY_NAMES[a]})</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(rows)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>bands <span class="op">=</span> pd.concat([distance_rows(a) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES])</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>bands.set_index([<span class="st">"assembly"</span>, <span class="st">"class"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
 
@@ -733,13 +931,13 @@ The curated score was not run this week.
 </div>
 </div>
 <p>Distance error over the found relations:</p>
-<div id="a72c191c" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>DISTANCE <span class="op">=</span> {<span class="st">"distance_n"</span>: <span class="st">"found relations"</span>, <span class="st">"distance_within_10bp"</span>: <span class="st">"within 10 bp"</span>, <span class="st">"distance_within_50bp"</span>: <span class="st">"within 50 bp"</span>,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>            <span class="st">"distance_median_abs_error"</span>: <span class="st">"median error (bp)"</span>, <span class="st">"distance_max_abs_error"</span>: <span class="st">"max error (bp)"</span>}</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>errors <span class="op">=</span> pd.DataFrame({name: details(<span class="st">"mine"</span>, a).reindex(DISTANCE).rename(DISTANCE) <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()})</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>errors.loc[<span class="st">"band agreement"</span>] <span class="op">=</span> [(found(a)[<span class="st">"expected"</span>] <span class="op">==</span> found(a)[<span class="st">"eris"</span>]).mean() <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES]</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>errors.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="348a54a9" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>DISTANCE <span class="op">=</span> {<span class="st">"distance_n"</span>: <span class="st">"found relations"</span>, <span class="st">"distance_within_10bp"</span>: <span class="st">"within 10 bp"</span>, <span class="st">"distance_within_50bp"</span>: <span class="st">"within 50 bp"</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>            <span class="st">"distance_median_abs_error"</span>: <span class="st">"median error (bp)"</span>, <span class="st">"distance_max_abs_error"</span>: <span class="st">"max error (bp)"</span>}</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>errors <span class="op">=</span> pd.DataFrame({name: details(<span class="st">"mine"</span>, a).reindex(DISTANCE).rename(DISTANCE) <span class="cf">for</span> a, name <span class="kw">in</span> ASSEMBLY_NAMES.items()})</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>errors.loc[<span class="st">"band agreement"</span>] <span class="op">=</span> [(found(a)[<span class="st">"expected"</span>] <span class="op">==</span> found(a)[<span class="st">"eris"</span>]).mean() <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>errors.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
 
@@ -802,17 +1000,17 @@ The curated score was not run this week.
 </div>
 </div>
 <p>Every found relation whose eris band is not the expected band:</p>
-<div id="864a018e" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wrong_band(a):</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> found(a)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    wrong <span class="op">=</span> f[f[<span class="st">"expected"</span>] <span class="op">!=</span> f[<span class="st">"eris"</span>]]</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wrong[[<span class="st">"group"</span>, <span class="st">"side"</span>, <span class="st">"expected_distance"</span>, <span class="st">"eris_distance"</span>, <span class="st">"expected"</span>, <span class="st">"eris"</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"distance_error"</span>, <span class="st">"eris_context"</span>, <span class="st">"eris_hops"</span>]].assign(assembly<span class="op">=</span>ASSEMBLY_NAMES[a])</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>pd.concat([wrong_band(a) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES]).rename(</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="st">"expected"</span>: <span class="st">"expected_band"</span>, <span class="st">"eris"</span>: <span class="st">"eris_band"</span>}).set_index([<span class="st">"assembly"</span>, <span class="st">"group"</span>, <span class="st">"side"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="7a116077" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wrong_band(a):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> found(a)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    wrong <span class="op">=</span> f[f[<span class="st">"expected"</span>] <span class="op">!=</span> f[<span class="st">"eris"</span>]]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wrong[[<span class="st">"group"</span>, <span class="st">"side"</span>, <span class="st">"expected_distance"</span>, <span class="st">"eris_distance"</span>, <span class="st">"expected"</span>, <span class="st">"eris"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"distance_error"</span>, <span class="st">"eris_context"</span>, <span class="st">"eris_hops"</span>]].assign(assembly<span class="op">=</span>ASSEMBLY_NAMES[a])</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>pd.concat([wrong_band(a) <span class="cf">for</span> a <span class="kw">in</span> ASSEMBLY_NAMES]).rename(</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="st">"expected"</span>: <span class="st">"expected_band"</span>, <span class="st">"eris"</span>: <span class="st">"eris_band"</span>}).set_index([<span class="st">"assembly"</span>, <span class="st">"group"</span>, <span class="st">"side"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div>
 
 

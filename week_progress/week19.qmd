@@ -91,6 +91,20 @@ pd.concat([counts, reasons.loc[["undetected"]].fillna("NA")])  # undetected: not
 - **Side F1** is 0.954 on the complete FASTA, 0.859 on the simulated GFA and 0.880 on the real-reads GFA, for both versions.
 - **Precision is the weaker half on the GFAs**, almost all from `not_nearest_gene` (14 simulated, 9 real): eris reports a gene farther out first, mostly upstream (simulated upstream precision 0.727).
 - **Misses are few** (4, 6 and 8): `wrong_IS` on the GFAs (3 and 5, the gene found on the right side but under a differently named IS) and `wrong_side` (4, 2, 2). One miss per assembly is `budget` (found only with 20 hops).
+Every `wrong_side` and `not_nearest_gene` FP on the two GFAs, with its IS, where its gene places on the reference and how eris reports it:
+
+```{python}
+def false_flanks(a):
+    r = relations("mine", a)
+    fp = r[(r["kind"] == "flank") & r["reason"].isin(["wrong_side", "not_nearest_gene"])]
+    return fp[["reason", "group", "eris_target", "eris_placement", "eris_context"]].assign(assembly=ASSEMBLY_NAMES[a])
+
+
+pd.concat([false_flanks(a) for a in ["simulated", "real"]]).rename(
+    columns={"group": "IS", "eris_placement": "location"}).sort_values(
+    ["assembly", "reason"], kind="stable").set_index(["assembly", "reason", "IS"])
+```
+
 - The 4 `overcall`s on every assembly are still the ISEc49 loci with no ISEc49 in the BED.
 - **`undetected` is not computed**: these eris versions' `_loci.fasta` headers give the scorer no locus locations, so a truth IS copy that no locus covers is not told apart. Week 18 used eris d3ce456 (`feat/loci-fasta-location`) to get it, so these numbers are not directly comparable with Week 18's.
 
