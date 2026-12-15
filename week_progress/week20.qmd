@@ -1,0 +1,190 @@
+---
+title: "Week 20"
+author: "Victoria Sjalim"
+date: "2026-9-12"
+format: html
+execute:
+  freeze: auto
+---
+
+# Precision and Recall (names)
+
+* Recalculate the precision and recall -> know what to be excluded
+* Exclude any IS that mark as FP or FN, also anything that is `overlapping_end` or `overlapping_start`
+
+```{python}
+import pandas as pd
+import matrix as mt
+
+PATH = "../result/week20_PR"
+
+def read_loci(report):
+    # eris no longer writes locus coordinates, so keep only what name matching needs
+    loci = pd.read_csv(report, sep="\t").drop_duplicates("locus_id")
+    copies = "copy_number" if "copy_number" in loci else "fractional_depth"
+    loci["target"] = loci["target"].str.split(",")
+    loci = loci.explode("target")
+    pred = pd.DataFrame({
+        "locus_id": loci["locus_id"],
+        "name": loci["target"].map(mt.is_name),
+        "copies": pd.to_numeric(loci[copies], errors="coerce").fillna(1).round().astype(int),
+    })
+    pred["group"] = pred["name"].map(mt.is_group)
+    return pred.reset_index(drop=True)
+
+runs = {"complete": mt.GT_COMPLETE, "simulated": mt.GT_CHROMOSOME, "real": mt.GT_COMPLETE}
+rows, details = [], {}
+for run, bed in runs.items():
+    gt = mt.read_truth(bed)
+    pred = read_loci(f"{PATH}/{run}/{run}_report.tsv")
+    for count in (True, False):
+        summary, detail = mt.precision_recall_gfa(gt, pred, count_copies=count)
+        rows.append({"assembly": run, **summary})
+        if count:
+            details[run] = detail
+pr = pd.DataFrame(rows)
+print(pr.to_string(index=False))
+for run, d in details.items():
+    off = d[(d["FP"] > 0) | (d["FN"] > 0)]
+    print(f"\n== {run}: IS with FP/FN (counted copies)")
+    print(off.to_string(index=False))
+```
+
+# Precision and recall (flanks)
+
+We treated `overlapping_start` as upstream, and `overlapping_end` as downstream.
+
+## `--flank-genes 1` 
+
+```{python}
+RUN_DIRS = {1: "../result/eris_validation", 3: "../result/eris_validation_flank3"}
+ASSEMBLY_NAMES = {"complete": "Complete", "simulated": "Simulated GFA", "real": "Real-reads GFA"}
+COLUMNS = ["class", "TP", "FN", "FP", "precision", "recall", "f1"]
+
+
+def metrics(flank, a):
+    return pd.read_csv(f"{RUN_DIRS[flank]}/EC958/{a}/metrics.tsv", sep="\t")
+
+
+def details(flank, a):
+    return (pd.read_csv(f"{RUN_DIRS[flank]}/EC958/{a}/details.tsv", sep="\t")
+            .set_index(["dimension", "metric"])["value"])
+
+
+def relations(flank, a):
+    r = pd.read_csv(f"{RUN_DIRS[flank]}/EC958/{a}/relations.tsv", sep="\t", keep_default_na=False)
+    return r.assign(assembly=ASSEMBLY_NAMES[a])
+
+
+def side_table(flank):
+    side = pd.concat([metrics(flank, a)[COLUMNS].assign(assembly=name) for a, name in ASSEMBLY_NAMES.items()])
+    return side.set_index(["assembly", "class"]).round(3)
+
+
+side_table(1)
+```
+
+FN and FP by reason, the truth relations not scored, and IS detection:
+
+```{python}
+REASONS = {("side", "FN_wrong_side"): "FN wrong_side", ("side", "FN_wrong_copy"): "FN wrong_copy",
+           ("side", "FN_not_found"): "FN not_found", ("side", "FP_wrong_side"): "FP wrong_side",
+           ("side", "FP_wrong_copy"): "FP wrong_copy", ("side", "FP_not_nearest_gene"): "FP not_nearest_gene",
+           ("side", "FP_duplicate"): "FP duplicate", ("side", "FP_unplaceable"): "FP unplaceable",
+           ("side", "not_scored_undetected"): "not scored: IS undetected",
+           ("side", "not_scored_unreported"): "not scored: side unreported",
+           ("side", "left_out_flanks_of_fp_loci"): "flanks of FP loci left out",
+           ("is_detection", "TP"): "IS detection TP", ("is_detection", "FP"): "IS detection FP",
+           ("is_detection", "FN"): "IS detection FN (undetected)"}
+
+
+def reason_table(flank):
+    return pd.DataFrame({name: details(flank, a).reindex(list(REASONS)).set_axis(list(REASONS.values())).astype(int)
+                         for a, name in ASSEMBLY_NAMES.items()})
+
+
+reason_table(1)
+```
+
+Each IS with an FP or FN: how many, and why (an FP flank has no truth copy, so it is named by eris's IS group):
+
+```{python}
+def why(rows):
+    counts = rows["reason"].value_counts()
+    return ", ".join(f"{r} ×{n}" if n > 1 else r for r, n in counts.items())
+
+
+def per_is(rows):
+    fp, fn = rows[rows["status"] == "FP"], rows[rows["status"] == "FN"]
+    return pd.Series({"FP": len(fp), "FN": len(fn), "FP reasons": why(fp), "FN reasons": why(fn),
+                      "sides": ", ".join(sorted(set(rows["side"])))})
+
+
+def is_table(flank):
+    rel = pd.concat([relations(flank, a) for a in ASSEMBLY_NAMES])
+    off = rel[rel["status"].isin(["FP", "FN"])]
+    by_is = off.groupby(["assembly", "group"], sort=False).apply(per_is, include_groups=False)
+    by_is["total"] = by_is["FP"] + by_is["FN"]
+    return (by_is.sort_values(["assembly", "total"], ascending=[False, False]).drop(columns="total")
+            .rename_axis(["assembly", "IS"]))
+
+
+is_table(1)
+```
+
+The problem of this is the multi-copies IS. For example, we have IS26 that have at least have 5 copies. Eris with `--flank-genes 1` only found around 2 genes (either only upstream/downstream/or both). 
+
+That is why the precision and recall number were weren't that great.
+
+## `--flank-genes 3`
+
+run flank genes 3 to compared with the flanks, determined the multi-copies actually the problem. 
+
+```{python}
+# side_table(1)
+side_table(3)
+
+```
+
+FN and FP by reason, the truth relations not scored, and IS detection:
+
+```{python}
+reason_table(3)
+```
+
+Each IS with an FP or FN: how many, and why:
+
+```{python}
+is_table(3)
+```
+
+### Top 3 against the first flank
+
+<!--
+Scored by ../result/eris_validation_flank3/top3_vs_first.py (run from eris-validation:
+  uv run python -I ../progress/result/eris_validation_flank3/top3_vs_first.py)
+on the --flank-genes 3 runs, with erisval side's matching; only which flanks are judged differs.
+-->
+
+```{python}
+TOP3_DIR = "../result/eris_validation_flank3"
+top3 = pd.read_csv(f"{TOP3_DIR}/top3_vs_first.tsv", sep="\t")
+top3["assembly"] = top3["assembly"].map(ASSEMBLY_NAMES)
+top3.set_index(["assembly", "rule"])
+```
+
+Every truth relation the first flank misses but the top 3 find, with how far out eris has the gene (hops, distance) and how many genes eris lists on that side:
+
+```{python}
+rescued = pd.read_csv(f"{TOP3_DIR}/top3_rescued.tsv", sep="\t")
+rescued["assembly"] = rescued["assembly"].map(ASSEMBLY_NAMES)
+(rescued.rename(columns={"is_name": "IS", "is_copy": "IS location", "gene": "truth gene",
+                         "truth_distance": "truth distance", "eris_gene": "eris gene",
+                         "eris_distance": "eris distance", "genes_on_side": "genes on side"})
+ .drop(columns=["group", "first_flank"]).set_index(["assembly", "IS", "side"]))
+```
+
+
+# One more validations: remove overlapping entirely
+
+<!-- uv run eris -i ../data/contigs_shovill_simulated.gfa -d ../data/IS_n.mmi -o ../progress/result/rebase_15/10 --flank-genes 1 -->
