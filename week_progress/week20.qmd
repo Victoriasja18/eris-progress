@@ -228,32 +228,20 @@ reasons["rule"] = pd.Categorical(reasons["rule"], RULE_ORDER)
 | Simulated GFA | 80 → 47 | 32 (19 TP, 13 FP) | 86 → 51 | 23 (16 TP, 7 FN) | 12 |
 | Real-reads GFA | 86 → 38 | 48 (27 TP, 21 FP) | 110 → 39 | 34 (22 TP, 12 FN) | 37 |
 
-### Top 3 against the first flank, side only
+### Top 3, overlapping left out
 
-The `--flank-genes 3` run with overlapping left out, judged on eris's first flank of each branch or on every gene it lists (top 3). Here a gene does not have to be the nearest one: it is right when it really lies on the side eris says (upstream or downstream along the BED strand) of the nearest copy of its IS, within 10 kb. "Another copy" is a copy of the same IS that its locus is not matched to (a collapsed or repeated IS).
+The `--flank-genes 3` run judged on every gene eris lists (top 3), counted per reported side as in top 3 against the first flank. Overlapping genes are removed from eris's list (the others stay and are still judged), and truth relations whose gene crosses the IS end are removed.
 
 <!--
-Scored by ../result/eris_validation_flank3/top3_side_only.py (run from eris-validation:
-  uv run python -I ../progress/result/eris_validation_flank3/top3_side_only.py)
+Scored by ../result/eris_validation/overlap_rules.py (written to overlap_top3.tsv; run from eris-validation:
+  uv run python -I ../progress/result/eris_validation/overlap_rules.py)
 -->
 
 ```{python}
-side_only = pd.read_csv(f"{TOP3_DIR}/top3_side_only.tsv", sep="\t")
-side_only["assembly"] = pd.Categorical(side_only["assembly"].map(ASSEMBLY_NAMES), list(ASSEMBLY_NAMES.values()))
-side_only.set_index(["assembly", "rule"]).sort_index()
+top3_overlap = pd.read_csv(f"{OVERLAP_DIR}/overlap_top3.tsv", sep="\t")
+top3_overlap = top3_overlap[(top3_overlap["judged"] == "top 3") & (top3_overlap["overlapping"] == "leave out")]
+top3_overlap["assembly"] = top3_overlap["assembly"].map(ASSEMBLY_NAMES)
+top3_overlap.drop(columns=["judged", "overlapping"]).set_index("assembly")
 ```
 
-Every top 3 gene that is not on the right side (unplaceable genes left out):
-
-```{python}
-pd.set_option("display.max_rows", 200)
-wrong = pd.read_csv(f"{TOP3_DIR}/top3_side_only_wrong.tsv", sep="\t")
-wrong = wrong[wrong["outcome"] != "unplaceable"]
-wrong["assembly"] = wrong["assembly"].map(ASSEMBLY_NAMES)
-(wrong.rename(columns={"is_name": "nearest IS copy", "eris_side": "eris side", "eris_gene": "eris gene",
-                       "eris_location": "eris location", "distance_to_copy": "distance to copy",
-                       "eris_distance": "eris distance"})
- .drop(columns=["group", "is_copy", "eris_hops"]).set_index(["assembly", "nearest IS copy", "eris side"]))
-```
-
-On the complete genome the wrong-side genes are at IS609_1, which eris places on the other strand to the BED, and IS26_2. On the GFAs most top 3 genes that are not on the right side are unplaceable or lie far from any copy of their IS (elsewhere), rather than on the wrong side.
+Leaving overlapping out lowers the top 3 (F1 0.983 → 0.974 complete, 0.923 → 0.854 simulated, 0.866 → 0.784 real), and brings it level with the first flank with overlapping left out on the real reads (0.789).

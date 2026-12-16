@@ -268,7 +268,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#one-more-validations-remove-overlapping-entirely" id="toc-one-more-validations-remove-overlapping-entirely" class="nav-link" data-scroll-target="#one-more-validations-remove-overlapping-entirely">One more validations: remove overlapping entirely</a>
   <ul class="collapse">
-  <li><a href="#top-3-against-the-first-flank-side-only" id="toc-top-3-against-the-first-flank-side-only" class="nav-link" data-scroll-target="#top-3-against-the-first-flank-side-only">Top 3 against the first flank, side only</a></li>
+  <li><a href="#top-3-overlapping-left-out" id="toc-top-3-overlapping-left-out" class="nav-link" data-scroll-target="#top-3-overlapping-left-out">Top 3, overlapping left out</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -313,7 +313,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Recalculate the precision and recall -&gt; know what to be excluded</li>
 </ul>
 <!-- uv run eris -i ../data/contigs_shovill_simulated.gfa -d ../data/IS_n.mmi -o ../progress/result/rebase_15/10 --flank-genes 1 -->
-<div id="13c4da0b" class="cell" data-execution_count="1">
+<div id="43b68dd8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matrix <span class="im">as</span> mt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -385,7 +385,7 @@ ISEc49      0     2   0   2   0       ISEc49
 <p>We treated <code>overlapping_start</code> as upstream, and <code>overlapping_end</code> as downstream.</p>
 <section id="flank-genes-1" class="level2">
 <h2 class="anchored" data-anchor-id="flank-genes-1"><code>--flank-genes 1</code></h2>
-<div id="4ca0c27e" class="cell" data-execution_count="2">
+<div id="1257c11d" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>RUN_DIRS <span class="op">=</span> {<span class="dv">1</span>: <span class="st">"../result/eris_validation"</span>, <span class="dv">3</span>: <span class="st">"../result/eris_validation_flank3"</span>}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ASSEMBLY_NAMES <span class="op">=</span> {<span class="st">"complete"</span>: <span class="st">"Complete"</span>, <span class="st">"simulated"</span>: <span class="st">"Simulated GFA"</span>, <span class="st">"real"</span>: <span class="st">"Real-reads GFA"</span>}</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>COLUMNS <span class="op">=</span> [<span class="st">"class"</span>, <span class="st">"TP"</span>, <span class="st">"FN"</span>, <span class="st">"FP"</span>, <span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"f1"</span>]</span>
@@ -530,7 +530,7 @@ ISEc49      0     2   0   2   0       ISEc49
 </div>
 </div>
 <p>FN and FP by reason, the truth relations not scored, and IS detection:</p>
-<div id="332fff37" class="cell" data-execution_count="3">
+<div id="721db251" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>REASONS <span class="op">=</span> {(<span class="st">"side"</span>, <span class="st">"FN_wrong_side"</span>): <span class="st">"FN wrong_side"</span>, (<span class="st">"side"</span>, <span class="st">"FN_wrong_copy"</span>): <span class="st">"FN wrong_copy"</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>           (<span class="st">"side"</span>, <span class="st">"FN_not_found"</span>): <span class="st">"FN not_found"</span>, (<span class="st">"side"</span>, <span class="st">"FP_wrong_side"</span>): <span class="st">"FP wrong_side"</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>           (<span class="st">"side"</span>, <span class="st">"FP_wrong_copy"</span>): <span class="st">"FP wrong_copy"</span>, (<span class="st">"side"</span>, <span class="st">"FP_not_nearest_gene"</span>): <span class="st">"FP not_nearest_gene"</span>,</span>
@@ -653,7 +653,7 @@ ISEc49      0     2   0   2   0       ISEc49
 </div>
 </div>
 <p>Each IS with an FP or FN: how many, and why (an FP flank has no truth copy, so it is named by eris’s IS group):</p>
-<div id="1d7e56ba" class="cell" data-execution_count="4">
+<div id="b33848e7" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> why(rows):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> rows[<span class="st">"reason"</span>].value_counts()</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss"> ×</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> n <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> r <span class="cf">for</span> r, n <span class="kw">in</span> counts.items())</span>
@@ -1106,7 +1106,7 @@ ISEc49      0     2   0   2   0       ISEc49
 <section id="flank-genes-3" class="level2">
 <h2 class="anchored" data-anchor-id="flank-genes-3"><code>--flank-genes 3</code></h2>
 <p>run flank genes 3 to compared with the flanks, determined the multi-copies actually the problem.</p>
-<div id="1ca9ff28" class="cell" data-execution_count="5">
+<div id="07c03830" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># side_table(1)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>side_table(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -1228,7 +1228,7 @@ ISEc49      0     2   0   2   0       ISEc49
 </div>
 </div>
 <p>FN and FP by reason, the truth relations not scored, and IS detection:</p>
-<div id="fea180c8" class="cell" data-execution_count="6">
+<div id="23908b49" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>reason_table(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
@@ -1335,7 +1335,7 @@ ISEc49      0     2   0   2   0       ISEc49
 </div>
 </div>
 <p>Each IS with an FP or FN: how many, and why:</p>
-<div id="41d3476b" class="cell" data-execution_count="7">
+<div id="bdfb63c8" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>is_table(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -1768,7 +1768,7 @@ Scored by ../result/eris_validation_flank3/top3_vs_first.py (run from eris-valid
   uv run python -I ../progress/result/eris_validation_flank3/top3_vs_first.py)
 on the --flank-genes 3 runs, with erisval side's matching; only which flanks are judged differs.
 -->
-<div id="8ddb0559" class="cell" data-execution_count="8">
+<div id="58620297" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>TOP3_DIR <span class="op">=</span> <span class="st">"../result/eris_validation_flank3"</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>top3 <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>TOP3_DIR<span class="sc">}</span><span class="ss">/top3_vs_first.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>top3[<span class="st">"assembly"</span>] <span class="op">=</span> top3[<span class="st">"assembly"</span>].<span class="bu">map</span>(ASSEMBLY_NAMES)</span>
@@ -1881,7 +1881,7 @@ on the --flank-genes 3 runs, with erisval side's matching; only which flanks are
 </div>
 </div>
 <p>Every truth relation the first flank misses but the top 3 find, with eris’s context for the gene, how far out eris has it and how many genes eris lists on that side:</p>
-<div id="1da3380e" class="cell" data-execution_count="9">
+<div id="22317e13" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>rescued <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>TOP3_DIR<span class="sc">}</span><span class="ss">/top3_rescued.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rescued[<span class="st">"assembly"</span>] <span class="op">=</span> rescued[<span class="st">"assembly"</span>].<span class="bu">map</span>(ASSEMBLY_NAMES)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>(rescued.rename(columns<span class="op">=</span>{<span class="st">"is_name"</span>: <span class="st">"IS"</span>, <span class="st">"is_copy"</span>: <span class="st">"IS location"</span>, <span class="st">"gene"</span>: <span class="st">"truth gene"</span>,</span>
@@ -2563,7 +2563,7 @@ Scored by ../result/eris_validation/overlap_rules.py (run from eris-validation:
   uv run python -I ../progress/result/eris_validation/overlap_rules.py)
 on both runs; "current" is identical to erisval side.
 -->
-<div id="5cac7306" class="cell" data-execution_count="10">
+<div id="e6e3895c" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>OVERLAP_DIR <span class="op">=</span> <span class="st">"../result/eris_validation"</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>RULE_ORDER <span class="op">=</span> [<span class="st">"current"</span>, <span class="st">"leave out"</span>]</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>rules <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>OVERLAP_DIR<span class="sc">}</span><span class="ss">/overlap_rules.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
@@ -2725,7 +2725,7 @@ on both runs; "current" is identical to erisval side.
 </div>
 </div>
 <p>FP and FN by reason:</p>
-<div id="6946038f" class="cell" data-execution_count="11">
+<div id="2724c7ea" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>reasons <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>OVERLAP_DIR<span class="sc">}</span><span class="ss">/overlap_reasons.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>reasons[<span class="st">"assembly"</span>] <span class="op">=</span> pd.Categorical(reasons[<span class="st">"assembly"</span>].<span class="bu">map</span>(ASSEMBLY_NAMES), <span class="bu">list</span>(ASSEMBLY_NAMES.values()))</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>reasons[<span class="st">"rule"</span>] <span class="op">=</span> pd.Categorical(reasons[<span class="st">"rule"</span>], RULE_ORDER)</span>
@@ -2932,17 +2932,18 @@ on both runs; "current" is identical to erisval side.
 </tr>
 </tbody>
 </table>
-<section id="top-3-against-the-first-flank-side-only" class="level3">
-<h3 class="anchored" data-anchor-id="top-3-against-the-first-flank-side-only">Top 3 against the first flank, side only</h3>
-<p>The <code>--flank-genes 3</code> run with overlapping left out, judged on eris’s first flank of each branch or on every gene it lists (top 3). Here a gene does not have to be the nearest one: it is right when it really lies on the side eris says (upstream or downstream along the BED strand) of the nearest copy of its IS, within 10 kb. “Another copy” is a copy of the same IS that its locus is not matched to (a collapsed or repeated IS).</p>
+<section id="top-3-overlapping-left-out" class="level3">
+<h3 class="anchored" data-anchor-id="top-3-overlapping-left-out">Top 3, overlapping left out</h3>
+<p>The <code>--flank-genes 3</code> run judged on every gene eris lists (top 3), counted per reported side as in top 3 against the first flank. Overlapping genes are removed from eris’s list (the others stay and are still judged), and truth relations whose gene crosses the IS end are removed.</p>
 <!--
-Scored by ../result/eris_validation_flank3/top3_side_only.py (run from eris-validation:
-  uv run python -I ../progress/result/eris_validation_flank3/top3_side_only.py)
+Scored by ../result/eris_validation/overlap_rules.py (written to overlap_top3.tsv; run from eris-validation:
+  uv run python -I ../progress/result/eris_validation/overlap_rules.py)
 -->
-<div id="ee71838d" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>side_only <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>TOP3_DIR<span class="sc">}</span><span class="ss">/top3_side_only.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>side_only[<span class="st">"assembly"</span>] <span class="op">=</span> pd.Categorical(side_only[<span class="st">"assembly"</span>].<span class="bu">map</span>(ASSEMBLY_NAMES), <span class="bu">list</span>(ASSEMBLY_NAMES.values()))</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>side_only.set_index([<span class="st">"assembly"</span>, <span class="st">"rule"</span>]).sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a61b0f93" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>top3_overlap <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>OVERLAP_DIR<span class="sc">}</span><span class="ss">/overlap_top3.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>top3_overlap <span class="op">=</span> top3_overlap[(top3_overlap[<span class="st">"judged"</span>] <span class="op">==</span> <span class="st">"top 3"</span>) <span class="op">&amp;</span> (top3_overlap[<span class="st">"overlapping"</span>] <span class="op">==</span> <span class="st">"leave out"</span>)]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>top3_overlap[<span class="st">"assembly"</span>] <span class="op">=</span> top3_overlap[<span class="st">"assembly"</span>].<span class="bu">map</span>(ASSEMBLY_NAMES)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>top3_overlap.drop(columns<span class="op">=</span>[<span class="st">"judged"</span>, <span class="st">"overlapping"</span>]).set_index(<span class="st">"assembly"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 
@@ -2951,23 +2952,17 @@ Scored by ../result/eris_validation_flank3/top3_side_only.py (run from eris-vali
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">sides reported</th>
-<th data-quarto-table-cell-role="th">sides all right</th>
 <th data-quarto-table-cell-role="th">genes judged</th>
-<th data-quarto-table-cell-role="th">right side, its copy</th>
-<th data-quarto-table-cell-role="th">right side, another copy</th>
-<th data-quarto-table-cell-role="th">wrong side</th>
-<th data-quarto-table-cell-role="th">overlaps the IS</th>
-<th data-quarto-table-cell-role="th">elsewhere</th>
-<th data-quarto-table-cell-role="th">unplaceable</th>
-<th data-quarto-table-cell-role="th">right side %</th>
+<th data-quarto-table-cell-role="th">TP</th>
+<th data-quarto-table-cell-role="th">FP</th>
+<th data-quarto-table-cell-role="th">FN</th>
+<th data-quarto-table-cell-role="th">precision</th>
+<th data-quarto-table-cell-role="th">recall</th>
+<th data-quarto-table-cell-role="th">f1</th>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">assembly</th>
-<th data-quarto-table-cell-role="th">rule</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
@@ -2980,845 +2975,37 @@ Scored by ../result/eris_validation_flank3/top3_side_only.py (run from eris-vali
 </thead>
 <tbody>
 <tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">Complete</th>
-<th data-quarto-table-cell-role="th">first flank</th>
+<th data-quarto-table-cell-role="th">Complete</th>
+<td>77</td>
+<td>227</td>
 <td>75</td>
-<td>73</td>
-<td>75</td>
-<td>72</td>
-<td>1</td>
-<td>0</td>
 <td>2</td>
-<td>0</td>
-<td>0</td>
-<td>97.3</td>
+<td>2</td>
+<td>0.974</td>
+<td>0.974</td>
+<td>0.974</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">top 3</th>
-<td>116</td>
-<td>109</td>
-<td>306</td>
-<td>289</td>
-<td>6</td>
+<th data-quarto-table-cell-role="th">Simulated GFA</th>
+<td>53</td>
+<td>234</td>
+<td>46</td>
 <td>7</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>96.4</td>
-</tr>
-<tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
-<th data-quarto-table-cell-role="th">first flank</th>
-<td>45</td>
-<td>45</td>
-<td>48</td>
-<td>45</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>100.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">top 3</th>
-<td>65</td>
-<td>45</td>
-<td>276</td>
-<td>205</td>
-<td>23</td>
-<td>4</td>
-<td>5</td>
-<td>16</td>
-<td>23</td>
-<td>82.6</td>
-</tr>
-<tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
-<th data-quarto-table-cell-role="th">first flank</th>
-<td>37</td>
-<td>35</td>
-<td>38</td>
-<td>35</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>94.7</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">top 3</th>
-<td>67</td>
-<td>40</td>
-<td>342</td>
-<td>245</td>
-<td>8</td>
 <td>10</td>
-<td>3</td>
-<td>35</td>
-<td>41</td>
-<td>74.0</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<p>Every top 3 gene that is not on the right side (unplaceable genes left out):</p>
-<div id="f308ab21" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.max_rows"</span>, <span class="dv">200</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>wrong <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>TOP3_DIR<span class="sc">}</span><span class="ss">/top3_side_only_wrong.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>wrong <span class="op">=</span> wrong[wrong[<span class="st">"outcome"</span>] <span class="op">!=</span> <span class="st">"unplaceable"</span>]</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>wrong[<span class="st">"assembly"</span>] <span class="op">=</span> wrong[<span class="st">"assembly"</span>].<span class="bu">map</span>(ASSEMBLY_NAMES)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>(wrong.rename(columns<span class="op">=</span>{<span class="st">"is_name"</span>: <span class="st">"nearest IS copy"</span>, <span class="st">"eris_side"</span>: <span class="st">"eris side"</span>, <span class="st">"eris_gene"</span>: <span class="st">"eris gene"</span>,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"eris_location"</span>: <span class="st">"eris location"</span>, <span class="st">"distance_to_copy"</span>: <span class="st">"distance to copy"</span>,</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"eris_distance"</span>: <span class="st">"eris distance"</span>})</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a> .drop(columns<span class="op">=</span>[<span class="st">"group"</span>, <span class="st">"is_copy"</span>, <span class="st">"eris_hops"</span>]).set_index([<span class="st">"assembly"</span>, <span class="st">"nearest IS copy"</span>, <span class="st">"eris side"</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="13">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">outcome</th>
-<th data-quarto-table-cell-role="th">eris gene</th>
-<th data-quarto-table-cell-role="th">eris location</th>
-<th data-quarto-table-cell-role="th">distance to copy</th>
-<th data-quarto-table-cell-role="th">eris distance</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">assembly</th>
-<th data-quarto-table-cell-role="th">nearest IS copy</th>
-<th data-quarto-table-cell-role="th">eris side</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th rowspan="11" data-quarto-table-cell-role="th" data-valign="top">Complete</th>
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">IS609_1</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>HG941718.1_2104622_2104705</td>
-<td>HG941718.1:2104621-2104705(+)</td>
-<td>175.0</td>
-<td>175</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>HG941718.1_2105196_2105444</td>
-<td>HG941718.1:2105195-2105444(+)</td>
-<td>749.0</td>
-<td>749</td>
+<td>0.868</td>
+<td>0.841</td>
+<td>0.854</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>HG941718.1_2103050_2103250</td>
-<td>HG941718.1:2103049-2103250(+)</td>
-<td>532.0</td>
-<td>532</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>HG941718.1_2101815_2103020</td>
-<td>HG941718.1:2101814-2103020(+)</td>
-<td>762.0</td>
-<td>762</td>
-</tr>
-<tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">IS1A_3</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>HG941718.1_3290162_3290665</td>
-<td>HG941718.1:3290161-3290665(-);HG941718.1:32883...</td>
-<td>0.0</td>
-<td>1274</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>HG941718.1_3288369_3288872</td>
-<td>HG941718.1:3290161-3290665(-);HG941718.1:32883...</td>
-<td>0.0</td>
-<td>1274</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">ISEc22</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>overlaps the IS</td>
-<td>HG941718.1_3335446_3336546</td>
-<td>HG941718.1:3335445-3336546(+)</td>
-<td>0.0</td>
-<td>29</td>
-</tr>
-<tr class="even">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">IS26_2</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>HG941719.1_37300_38562</td>
-<td>HG941719.1:37299-38562(-)</td>
-<td>0.0</td>
-<td>191</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>HG941719.1_38750_38980</td>
-<td>HG941719.1:38749-38980(+)</td>
-<td>1.0</td>
-<td>1641</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>HG941719.1_39126_39683</td>
-<td>HG941719.1:39125-39683(+)</td>
-<td>377.0</td>
-<td>2017</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>HG941719.1_39866_40726</td>
-<td>HG941719.1:39865-40726(+)</td>
-<td>1117.0</td>
-<td>2708</td>
-</tr>
-<tr class="even">
-<th rowspan="25" data-quarto-table-cell-role="th" data-valign="top">Simulated GFA</th>
-<th rowspan="6" data-quarto-table-cell-role="th" data-valign="top">ISEc8</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1242486_319_774</td>
-<td>HG941718.1:3315271-3315727(+)</td>
-<td>1640273.0</td>
-<td>207</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1244674_1275_1571</td>
-<td>HG941718.1:3335118-3335415(+)</td>
-<td>1620585.0</td>
-<td>1126</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1244674_1622_2047</td>
-<td>HG941718.1:3334642-3335068(+)</td>
-<td>1620932.0</td>
-<td>1473</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>1243212_2_112</td>
-<td>HG941718.1:3338149-3338260(+)</td>
-<td>1617740.0</td>
-<td>31</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>1244882_255_638</td>
-<td>HG941718.1:3338301-3338685(-)</td>
-<td>1617315.0</td>
-<td>183</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>1245092_254_673</td>
-<td>HG941718.1:4182592-4183012(-)</td>
-<td>772988.0</td>
-<td>146</td>
-</tr>
-<tr class="even">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">IS609_1</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>1244458_725_808</td>
-<td>HG941718.1:2104621-2104705(+)</td>
-<td>175.0</td>
-<td>175</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>1244458_874_1671</td>
-<td>HG941718.1:2104770-2105568(-)</td>
-<td>324.0</td>
-<td>324</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>1244578_755_955</td>
-<td>HG941718.1:2103049-2103250(+)</td>
-<td>532.0</td>
-<td>532</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>1244578_985_2190</td>
-<td>HG941718.1:2101814-2103020(+)</td>
-<td>762.0</td>
-<td>762</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">ISEc52_2</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1242602_126_1277</td>
-<td>HG941718.1:3313205-3314357(+)</td>
-<td>244008.0</td>
-<td>389</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS200C_1</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>1244712_2_2725</td>
-<td>HG941718.1:1483099-1485823(+)</td>
-<td>656600.0</td>
-<td>197</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS1A_3</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1189469_2_136</td>
-<td>HG941718.1:4134223-4134358(+)</td>
-<td>843309.0</td>
-<td>185</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS600</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1245082_2_370</td>
-<td>HG941718.1:3559180-3559549(+);HG941718.1:50074...</td>
-<td>63760.0</td>
-<td>362</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS30</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1206755_2_142</td>
-<td>HG941718.1:4943445-4943586(-)</td>
-<td>1629081.0</td>
-<td>122</td>
-</tr>
-<tr class="odd">
-<th rowspan="3" data-quarto-table-cell-role="th" data-valign="top">ISEc22</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1242486_319_774</td>
-<td>HG941718.1:3315271-3315727(+)</td>
-<td>20801.0</td>
-<td>195</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1245098_2_481</td>
-<td>HG941718.1:4958551-4959031(-)</td>
-<td>1620433.0</td>
-<td>250</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>1245092_254_673</td>
-<td>HG941718.1:4182592-4183012(-)</td>
-<td>844474.0</td>
-<td>146</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">ISEch14</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1245098_660_788</td>
-<td>HG941718.1:4958244-4958373(-)</td>
-<td>1640538.0</td>
-<td>120</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS1A_3</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>1189469_2_136</td>
-<td>HG941718.1:4134223-4134358(+)</td>
-<td>843309.0</td>
-<td>185</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS1A_2</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>1208153_1_267</td>
-<td>HG941719.1:67387-67654(+);HG941718.1:3288605-3...</td>
-<td>0.0</td>
-<td>1274</td>
-</tr>
-<tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">IS1A_1</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>1245136_226_444</td>
-<td>HG941719.1:67276-67495(+);HG941718.1:2384888-2...</td>
-<td>0.0</td>
-<td>1433</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>1245136_2_181</td>
-<td>HG941718.1:2385151-2385331(-);HG941719.1:67052...</td>
-<td>0.0</td>
-<td>1696</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS1A_2</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>1245138_100_444</td>
-<td>HG941718.1:3288368-3288713(+);HG941718.1:32903...</td>
-<td>0.0</td>
-<td>1433</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS1A_1</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>1171599_3_173</td>
-<td>HG941718.1:2385223-2385394(+);HG941718.1:32906...</td>
-<td>0.0</td>
-<td>1768</td>
-</tr>
-<tr class="odd">
-<th rowspan="48" data-quarto-table-cell-role="th" data-valign="top">Real-reads GFA</th>
-<th rowspan="9" data-quarto-table-cell-role="th" data-valign="top">ISEc8</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2418702_3_533</td>
-<td>HG941718.1:3315196-3315727(+)</td>
-<td>1640273.0</td>
-<td>207</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420294_1235_1531</td>
-<td>HG941718.1:3335118-3335415(+)</td>
-<td>1620585.0</td>
-<td>1126</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420294_1582_2007</td>
-<td>HG941718.1:3334642-3335068(+)</td>
-<td>1620932.0</td>
-<td>1473</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2409810_2_889</td>
-<td>HG941718.1:3314372-3315260(+);HG941718.1:49424...</td>
-<td>12683.0</td>
-<td>674</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2416727_262_477</td>
-<td>HG941718.1:4916194-4916410(-)</td>
-<td>39590.0</td>
-<td>76</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2416727_494_598</td>
-<td>HG941718.1:4916426-4916531(+)</td>
-<td>39469.0</td>
+<th data-quarto-table-cell-role="th">Real-reads GFA</th>
+<td>56</td>
 <td>308</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2416727_942_1706</td>
-<td>HG941718.1:4916874-4917639(-)</td>
-<td>38361.0</td>
-<td>756</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2417713_101_520</td>
-<td>HG941718.1:4182592-4183012(-)</td>
-<td>772988.0</td>
-<td>146</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2421266_62_445</td>
-<td>HG941718.1:3338301-3338685(-)</td>
-<td>1617315.0</td>
-<td>183</td>
-</tr>
-<tr class="even">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">IS609_1</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>2419940_30676_30795</td>
-<td>HG941718.1:2104641-2104761(-)</td>
-<td>195.0</td>
-<td>195</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>2419940_29869_30666</td>
-<td>HG941718.1:2104770-2105568(-)</td>
-<td>324.0</td>
-<td>324</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>2419948_16844_17044</td>
-<td>HG941718.1:2103049-2103250(+)</td>
-<td>532.0</td>
-<td>532</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>2419948_15609_16814</td>
-<td>HG941718.1:2101814-2103020(+)</td>
-<td>762.0</td>
-<td>762</td>
-</tr>
-<tr class="even">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">nan</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420676_3821_4378</td>
-<td>HG941719.1:39125-39683(+)</td>
-<td>NaN</td>
-<td>377</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420676_2778_3638</td>
-<td>HG941719.1:39865-40726(+)</td>
-<td>NaN</td>
-<td>1117</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS200C_1</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2407314_306_1055</td>
-<td>HG941718.1:1483413-1484163(-)</td>
-<td>658260.0</td>
-<td>511</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS1F_1</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2417357_3_161</td>
-<td>HG941718.1:4156108-4156267(-)</td>
-<td>15262.0</td>
-<td>144</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS26_7</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>2418527_3_512</td>
-<td>HG941719.1:103201-103711(-)</td>
-<td>0.0</td>
-<td>1743</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS26_8</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>2420268_103_708</td>
-<td>HG941719.1:112285-112891(-)</td>
-<td>6010.0</td>
-<td>795</td>
-</tr>
-<tr class="even">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">IS26_2</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>2420676_2778_3638</td>
-<td>HG941719.1:39865-40726(+)</td>
-<td>1117.0</td>
-<td>2708</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>2416999_1_114</td>
-<td>HG941719.1:37196-37310(-)</td>
-<td>0.0</td>
-<td>87</td>
-</tr>
-<tr class="even">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">nan</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2418768_1199_1330</td>
-<td>HG941718.1:4940068-4940200(+)</td>
-<td>NaN</td>
-<td>70</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2418768_217_1197</td>
-<td>HG941718.1:4939086-4940067(-)</td>
-<td>NaN</td>
-<td>203</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS26_8</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>wrong side</td>
-<td>2420300_4817_5104</td>
-<td>HG941719.1:111527-111815(+)</td>
-<td>5252.0</td>
-<td>1871</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS26_2</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>overlaps the IS</td>
-<td>2404970_61_483</td>
-<td>HG941718.1:4938458-4938881(+);HG941719.1:37299...</td>
-<td>0.0</td>
-<td>190</td>
-</tr>
-<tr class="even">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">IS629</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2416939_6531_7043</td>
-<td>HG941718.1:236215-236728(-)</td>
-<td>1186336.0</td>
-<td>666</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2416939_4706_6478</td>
-<td>HG941718.1:236780-238553(-)</td>
-<td>1186901.0</td>
-<td>1231</td>
-</tr>
-<tr class="even">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">nan</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420362_10091_10168</td>
-<td>HG941719.1:131155-131233(+)</td>
-<td>NaN</td>
-<td>735</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420362_9240_10013</td>
-<td>HG941719.1:130304-131078(+)</td>
-<td>NaN</td>
-<td>890</td>
-</tr>
-<tr class="even">
-<th rowspan="6" data-quarto-table-cell-role="th" data-valign="top">IS629</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>2402724_449_1957</td>
-<td>HG941718.1:4156671-4158180(-)</td>
-<td>671.0</td>
-<td>81</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>2402724_2154_2267</td>
-<td>HG941718.1:4158376-4158490(-)</td>
-<td>361.0</td>
-<td>1786</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>wrong side</td>
-<td>2402724_2466_2549</td>
-<td>HG941718.1:4158688-4158772(-)</td>
-<td>79.0</td>
-<td>2098</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420376_8630_9643</td>
-<td>HG941718.1:4927860-4928874(-)</td>
-<td>768214.0</td>
-<td>950</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420376_7302_8618</td>
-<td>HG941718.1:4928885-4930202(-)</td>
-<td>769239.0</td>
-<td>1975</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>1978901_1_81</td>
-<td>HG941718.1:4140078-4140159(+);HG941718.1:49538...</td>
-<td>18692.0</td>
-<td>102</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">IS600</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2420364_1_192</td>
-<td>HG941718.1:3559219-3559414(+);HG941718.1:50075...</td>
-<td>63895.0</td>
-<td>401</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">nan</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2416999_1_114</td>
-<td>HG941719.1:37196-37310(-)</td>
-<td>NaN</td>
-<td>2202</td>
-</tr>
-<tr class="even">
-<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">ISEc23_3</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2419876_8705_9088</td>
-<td>HG941718.1:4161107-4161491(-)</td>
-<td>763597.0</td>
-<td>750</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2419876_7802_8389</td>
-<td>HG941718.1:4161806-4162394(-)</td>
-<td>762694.0</td>
-<td>1449</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">ISEc12_3</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2418553_3_341</td>
-<td>HG941718.1:3355747-3356086(+)</td>
-<td>241344.0</td>
-<td>114</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">ISEc12_2</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2370398_178_396</td>
-<td>HG941718.1:2143187-2143407(-)</td>
-<td>127701.0</td>
-<td>3</td>
-</tr>
-<tr class="even">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">ISEc22</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2417567_1_321</td>
-<td>HG941718.1:4958551-4958872(-)</td>
-<td>1620433.0</td>
-<td>250</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2418702_3_533</td>
-<td>HG941718.1:3315196-3315727(+)</td>
-<td>20801.0</td>
-<td>195</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2409810_2_889</td>
-<td>HG941718.1:3314372-3315260(+);HG941718.1:49424...</td>
-<td>21268.0</td>
-<td>662</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2417713_101_520</td>
-<td>HG941718.1:4182592-4183012(-)</td>
-<td>844474.0</td>
-<td>146</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">nan</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2419854_1_87</td>
-<td>HG941719.1:37039-37126(-)</td>
-<td>NaN</td>
-<td>118</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">IS30</th>
-<th data-quarto-table-cell-role="th">downstream</th>
-<td>elsewhere</td>
-<td>2420354_215_891</td>
-<td>HG941718.1:4941608-4942281(-)</td>
-<td>1627244.0</td>
-<td>1044</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">ISEch14</th>
-<th data-quarto-table-cell-role="th">upstream</th>
-<td>elsewhere</td>
-<td>2417567_1_321</td>
-<td>HG941718.1:4958551-4958872(-)</td>
-<td>1640845.0</td>
-<td>427</td>
+<td>46</td>
+<td>10</td>
+<td>19</td>
+<td>0.821</td>
+<td>0.750</td>
+<td>0.784</td>
 </tr>
 </tbody>
 </table>
@@ -3826,7 +3013,7 @@ Scored by ../result/eris_validation_flank3/top3_side_only.py (run from eris-vali
 </div>
 </div>
 </div>
-<p>On the complete genome the wrong-side genes are at IS609_1, which eris places on the other strand to the BED, and IS26_2. On the GFAs most top 3 genes that are not on the right side are unplaceable or lie far from any copy of their IS (elsewhere), rather than on the wrong side.</p>
+<p>Leaving overlapping out lowers the top 3 (F1 0.983 → 0.974 complete, 0.923 → 0.854 simulated, 0.866 → 0.784 real), and brings it level with the first flank with overlapping left out on the real reads (0.789).</p>
 
 
 </section>
