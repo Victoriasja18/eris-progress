@@ -1,0 +1,62 @@
+---
+title: "Week 21"
+author: "Victoria Sjalim"
+date: "2026-12-29"
+format: html
+execute:
+  freeze: auto
+---
+
+# Updates
+
+- Didn't focus on the nearest
+- Leave the copy out (doesn't expect have 5 upstream genes if we have 5 copies)
+
+uv run snakemake --cores 4 --config outdir=../progress/result/eris_val_update
+
+
+# TP Result
+
+`F1 all IS` is the same score before removing any IS. TP and FP count genes, FN counts sides of IS copies, so recall is sides found / (sides found + FN).
+
+```{python}
+import pandas as pd
+
+TP_DIR = "../result/eris_val_tp_only"
+ALL_DIR = "../result/eris_val_update"
+ASSEMBLY_NAMES = {"complete": "Complete", "simulated": "Simulated GFA", "real": "Real-reads GFA"}
+KEY = ["assembly_type", "class"]
+
+tp_only = pd.read_csv(f"{TP_DIR}/metrics.tsv", sep="\t")
+all_is = pd.read_csv(f"{ALL_DIR}/metrics.tsv", sep="\t")[KEY + ["f1"]].rename(columns={"f1": "F1 all IS"})
+side = tp_only.merge(all_is, on=KEY, how="left", validate="one_to_one")
+side["assembly"] = side["assembly_type"].map(ASSEMBLY_NAMES)
+(side.rename(columns={"sides_found": "sides found"})
+ .set_index(["assembly", "class"])[["TP", "FP", "sides found", "FN", "precision", "recall", "f1", "F1 all IS"]]
+ .style.format("{:.3f}", subset=["precision", "recall", "f1", "F1 all IS"]))
+```
+
+## Remaining FP and FN
+
+```{python}
+relations = pd.concat([pd.read_csv(f"{TP_DIR}/{a}/relations.tsv", sep="\t", keep_default_na=False)
+                       .assign(assembly=name) for a, name in ASSEMBLY_NAMES.items()])
+off = relations[relations["status"].isin(["FP", "FN"])].copy()
+# An FP has no truth copy, so it is named by eris's target
+off["IS"] = off["is_name"].where(off["is_name"] != "", off["eris_target"].str.split("_").str[0])
+(off[["assembly", "IS", "side", "status", "reason", "eris_gene", "eris_hops", "eris_distance"]]
+ .rename(columns={"eris_gene": "eris gene", "eris_hops": "eris hops", "eris_distance": "eris distance"})
+ .sort_values(["assembly", "IS", "side", "status"], ascending=[False, True, True, False])
+ .set_index(["assembly", "IS", "side"]))
+```
+
+Why:
+
+| IS | Assembly | Error | Reason |
+|---|---|---|---|
+| IS1203 upstream | Simulated GFA | 1 FP | The gene belongs to the neighbouring IS629, 3 bp away. The correct gene was also reported, so there is no FN. |
+| ISEc52_2 and ISEc52_4 upstream | Real-reads GFA | 2 FP, 2 FN | Both genes failed to place on the reference. They lie inside IS600/ISSd1, not beside these two copies. |
+| ISEc22 upstream | Real-reads GFA | 1 FP, 1 FN | eris went 8 contigs through sequence shared with ISEc8 and reported ISEc8's gene. |
+| ISEc22 downstream | Real-reads GFA | 1 FP, 1 FN | Eris is correct: the gene is 31 bp downstream. The scorer could not place it, because its `_cds.fna` sequence is 3 bp longer than its coordinates. |
+
+Matching on names and copy number can hide an error: in the simulated GFA a 524 bp IS629 fragment makes up for the IS629 copy eris missed, so `matrix.py` calls IS629 a TP and the IS1203 FP above stays.
